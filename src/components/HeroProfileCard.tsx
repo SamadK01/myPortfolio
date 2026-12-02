@@ -14,7 +14,7 @@ const PRODUCTION_IMPACT = [
     icon: Layers,
     title: 'Multi-Tenant SaaS Architecture',
     detail:
-      'Scalable retail POS, e-commerce, and educational ERPs running live in production (WSK Commerce, SKademy, ToolPact).',
+      'Scalable retail POS, e-commerce, and educational ERPs running live in production (WSK Commerce, SKademy).',
     accent: 'text-cyan-400',
   },
   {
@@ -140,8 +140,7 @@ export const HeroProfileCard: React.FC = () => {
           </p>
           <p>
             Architects multi-tenant SaaS platforms (<AccentPill tone="emerald">WSK Commerce</AccentPill>,{' '}
-            <AccentPill tone="cyan">SKademy</AccentPill>,{' '}
-            <AccentPill tone="emerald">ToolPact</AccentPill>) end-to-end on React, Next.js, and Node.js, leads a 3-developer mobile team, and builds offline-first architectures backed by automated{' '}
+            <AccentPill tone="cyan">SKademy</AccentPill>) and free user tools (<AccentPill tone="emerald">ToolPact</AccentPill>) end-to-end on React, Next.js, and Node.js, leads a 3-developer mobile team, and builds offline-first architectures backed by automated{' '}
             <AccentPill tone="cyan">GitHub Actions &amp; Fastlane</AccentPill> CI/CD pipelines.
           </p>
           <p>

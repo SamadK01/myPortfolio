@@ -105,7 +105,7 @@ export const PROFILE = {
   initials: 'SK',
   bio: [
     'Senior Software Engineer with 5+ years of engineering experience shipping production iOS & Android apps to the App Store and Google Play using React Native, TypeScript, and native bridges.',
-    'Architects multi-tenant SaaS platforms (WSK Commerce, SKademy, ToolPact) end-to-end on React, Next.js, and Node.js, leads a 3-developer mobile team, and builds offline-first architectures backed by automated GitHub Actions + Fastlane CI/CD pipelines.',
+    'Architects multi-tenant SaaS platforms (WSK Commerce, SKademy) and free browser utility suites (ToolPact) end-to-end on React, Next.js, and Node.js, leads a 3-developer mobile team, and builds offline-first architectures backed by automated GitHub Actions + Fastlane CI/CD pipelines.',
     'Published open-source npm author (react-native-ultrastore on MMKV) leveraging modern AI-augmented engineering workflows. Open to global remote roles and international relocation.',
   ],
 };
@@ -559,23 +559,23 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'saas-suite',
-    title: 'Live Multi-Tenant SaaS Suite',
-    subtitle: 'WSK Commerce ERP, SKademy 4-portal School Management & ToolPact client-side utilities hub',
+    title: 'Live Multi-Tenant SaaS & Free Tools',
+    subtitle: 'WSK Commerce ERP, SKademy 4-portal School Management & ToolPact free client-side tools',
     badge: '3 Live Products',
     badgeTone: 'emerald',
-    metrics: ['wskcommerce.com', 'skademy.wskcommerce.com', 'toolpact.wskcommerce.com'],
-    tags: ['Multi-Tenant SaaS', 'React / Next.js', 'Node.js', 'Client-Side AI'],
+    metrics: ['wskcommerce.com', 'skademy.wskcommerce.com', 'tools.wskcommerce.com'],
+    tags: ['Multi-Tenant SaaS', 'React / Next.js', 'Node.js', 'Free Browser Tools'],
     storeLinks: [
       { label: 'WSK Commerce', url: 'https://wskcommerce.com', platform: 'web' },
       { label: 'SKademy ERP', url: 'https://skademy.wskcommerce.com', platform: 'web' },
-      { label: 'ToolPact', url: 'https://toolpact.wskcommerce.com', platform: 'web' },
+      { label: 'ToolPact (Free Tools)', url: 'https://tools.wskcommerce.com/', platform: 'web' },
     ],
     description:
-      'Three independently founded and deployed SaaS products spanning multi-tenant retail POS & e-commerce, 4-portal school ERP, and 100% client-side privacy tools.',
+      'Multi-tenant retail POS & e-commerce SaaS (WSK Commerce), 4-portal school ERP (SKademy), and ToolPact — a 100% free client-side web tools hub for everyday users.',
     highlights: [
       'WSK Commerce (wskcommerce.com): Multi-tenant retail POS & e-commerce ERP syncing online stores and physical shops.',
       'SKademy (skademy.wskcommerce.com): Unified 4-portal school management platform (Admin, Teacher, Student, Parent).',
-      'ToolPact (toolpact.wskcommerce.com): 100% client-side privacy utilities hub with AI background removal, media compression, and local PDF encryption.',
+      'ToolPact (tools.wskcommerce.com): Free client-side privacy tools for users — AI background removal, media compression, and local PDF encryption.',
     ],
   },
   {
@@ -645,23 +645,23 @@ export const SAAS_SUITE: SaasProduct[] = [
   {
     id: 'toolpact',
     name: 'ToolPact',
-    tagline: '100% client-side privacy AI & media utilities hub',
-    badge: 'Zero-Upload Live',
-    liveUrl: 'https://toolpact.wskcommerce.com',
-    urlLabel: 'toolpact.wskcommerce.com',
+    tagline: 'Free 100% client-side AI, media & PDF tools for users',
+    badge: 'Free Tools · Zero Upload',
+    liveUrl: 'https://tools.wskcommerce.com/',
+    urlLabel: 'tools.wskcommerce.com',
     summary:
-      'Browser-native privacy utilities suite executing heavy AI, media, and PDF operations 100% locally on the user device with zero server uploads.',
+      'Free browser-native utilities hub built for everyday users — executing AI background removal, media compression, and PDF encryption 100% locally on-device with zero server uploads.',
     stack: ['TypeScript', 'React', 'WebAssembly / Canvas', 'Client-Side AI', 'PDF Crypto'],
     highlights: [
-      'AI background removal running directly in the browser without transmitting user images',
-      'Local media compression and format conversion powered by client-side processing',
-      'Client-side PDF encryption ensuring sensitive documents never leave the browser',
+      '100% free browser tools with zero sign-up and zero server file uploads',
+      'AI background removal, local media compression, and format conversion running directly in the browser',
+      'Client-side PDF encryption ensuring sensitive documents never leave the user device',
     ],
     architecture: [
-      { label: 'Privacy Model', value: '100% Client-Side Execution' },
+      { label: 'Access Model', value: '100% Free Client-Side Tools' },
       { label: 'Capabilities', value: 'AI BG Removal · Compression · PDF Crypto' },
       { label: 'Runtime', value: 'Browser Web APIs & Local Compute' },
-      { label: 'Live Hub', value: 'toolpact.wskcommerce.com' },
+      { label: 'Live URL', value: 'tools.wskcommerce.com' },
     ],
   },
 ];
@@ -834,7 +834,7 @@ export const EXPERIENCE = [
     period: '2024 – Present',
     location: 'Pakistan · Remote, alongside full-time role',
     bullets: [
-      'Built and deployed three SaaS products end-to-end: WSK Commerce (wskcommerce.com), SKademy (skademy.wskcommerce.com), and ToolPact (100% client-side privacy utilities hub).',
+      'Built and deployed multi-tenant SaaS platforms — WSK Commerce (wskcommerce.com) and SKademy (skademy.wskcommerce.com) — alongside ToolPact (tools.wskcommerce.com), a free client-side tools hub for users.',
     ],
   },
   {

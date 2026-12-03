@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SKILL_NODES, type SkillCategory, type SkillNodeMeta } from '../data/portfolio';
-import { soundEngine } from '../utils/soundEngine';
+import { soundEngine, type AudioTelemetry } from '../utils/soundEngine';
 
 interface SimNode extends SkillNodeMeta {
   x: number;
@@ -54,8 +54,13 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [paused, setPaused] = useState(false);
+  const [audioPlaying, setAudioPlaying] = useState(soundEngine.getEnabled());
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
+
+  useEffect(() => {
+    return soundEngine.subscribe(setAudioPlaying);
+  }, []);
 
   const activeCategoryRef = useRef(activeCategory);
   activeCategoryRef.current = activeCategory;
@@ -240,6 +245,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
     let rafId = 0;
     let time = 0;
+    const audioRipples: Array<{ radius: number; alpha: number; color: string }> = [];
+    let lastRippleMs = 0;
 
     const stepPhysics = () => {
       time += 0.016;
@@ -459,23 +466,85 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
       }
     };
 
-    const drawHolographicGlobe = () => {
+    const drawHolographicGlobe = (telemetry: AudioTelemetry) => {
       const gx = isMobile ? width * 0.5 : isLowerOpenZone ? width * 0.5 : width * 0.32;
       const gy = isMobile ? height * 0.45 : height * 0.5;
-      const radius = Math.min(width, height) * (isMobile ? 0.37 : 0.4);
+      const baseRadius = Math.min(width, height) * (isMobile ? 0.37 : 0.4);
+      const radius = telemetry.active
+        ? baseRadius * (1 + telemetry.bass * 0.08 + telemetry.beatTrigger * 0.035)
+        : baseRadius;
       const tilt = 0.32;
-      const spin = time * 0.15;
+      const spin = time * (telemetry.active ? 0.22 : 0.15);
 
       ctx.save();
 
-      const aura = ctx.createRadialGradient(gx, gy, radius * 0.2, gx, gy, radius * 1.45);
-      aura.addColorStop(0, 'rgba(16, 185, 129, 0.13)');
-      aura.addColorStop(0.55, 'rgba(6, 182, 212, 0.065)');
+      const auraAlpha = telemetry.active ? 0.16 + telemetry.bass * 0.16 : 0.13;
+      const aura = ctx.createRadialGradient(gx, gy, radius * 0.2, gx, gy, radius * 1.5);
+      aura.addColorStop(0, `rgba(16, 185, 129, ${auraAlpha})`);
+      aura.addColorStop(0.55, `rgba(6, 182, 212, ${auraAlpha * 0.55})`);
       aura.addColorStop(1, 'transparent');
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(gx, gy, radius * 1.45, 0, Math.PI * 2);
+      ctx.arc(gx, gy, radius * 1.5, 0, Math.PI * 2);
       ctx.fill();
+
+      // Music-Reactive 360° Radial Audio Spectrum & Expanding Harmonic Ripples
+      if (telemetry.active) {
+        const nowMs = performance.now();
+        if (telemetry.beatTrigger > 0.72 && nowMs - lastRippleMs > 420) {
+          lastRippleMs = nowMs;
+          audioRipples.push({
+            radius: radius * 0.96,
+            alpha: 0.58,
+            color: audioRipples.length % 2 === 0 ? '16, 185, 129' : '6, 182, 212',
+          });
+        }
+
+        // Update & draw expanding harmonic rings
+        for (let r = audioRipples.length - 1; r >= 0; r--) {
+          const wave = audioRipples[r];
+          wave.radius += isMobile ? 2.4 : 3.2;
+          wave.alpha *= 0.972;
+          if (wave.alpha < 0.015) {
+            audioRipples.splice(r, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = `rgba(${wave.color}, ${wave.alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(gx, gy, wave.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 360° radial frequency visualizer bars around globe perimeter
+        const barCount = isMobile ? 48 : 72;
+        const spectrum = soundEngine.getSpectrumBars(barCount);
+        for (let b = 0; b < barCount; b++) {
+          const angle = (b / barCount) * Math.PI * 2 + time * 0.18;
+          const amp = spectrum[b] ?? 0;
+          const barLen = 4 + amp * (isMobile ? 28 : 42);
+          const x1 = gx + Math.cos(angle) * (radius + 6);
+          const y1 = gy + Math.sin(angle) * (radius + 6);
+          const x2 = gx + Math.cos(angle) * (radius + 6 + barLen);
+          const y2 = gy + Math.sin(angle) * (radius + 6 + barLen);
+
+          ctx.strokeStyle =
+            b % 2 === 0
+              ? `rgba(52, 211, 153, ${0.25 + amp * 0.65})`
+              : `rgba(34, 211, 238, ${0.25 + amp * 0.65})`;
+          ctx.lineWidth = isMobile ? 1.5 : 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      } else if (audioRipples.length > 0) {
+        // Stop effect cleanly when audio is turned off
+        audioRipples.length = 0;
+      }
 
       const rimGrad = ctx.createLinearGradient(
         gx - radius,
@@ -483,12 +552,12 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         gx + radius,
         gy + radius
       );
-      rimGrad.addColorStop(0, 'rgba(16, 185, 129, 0.42)');
-      rimGrad.addColorStop(0.5, 'rgba(6, 182, 212, 0.28)');
-      rimGrad.addColorStop(1, 'rgba(56, 189, 248, 0.14)');
+      rimGrad.addColorStop(0, `rgba(16, 185, 129, ${telemetry.active ? 0.58 : 0.42})`);
+      rimGrad.addColorStop(0.5, `rgba(6, 182, 212, ${telemetry.active ? 0.42 : 0.28})`);
+      rimGrad.addColorStop(1, 'rgba(56, 189, 248, 0.16)');
 
       ctx.strokeStyle = rimGrad;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = telemetry.active ? 1.8 : 1.4;
       ctx.beginPath();
       ctx.arc(gx, gy, radius, 0, Math.PI * 2);
       ctx.stroke();
@@ -543,9 +612,9 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
             ctx.moveTo(
               gx + Math.cos(((s + 1) / steps) * Math.PI * 2) * Math.sin(lon) * radius,
               gy +
-                (Math.sin(((s + 1) / steps) * Math.PI * 2) * Math.cos(tilt) -
-                  Math.cos(((s + 1) / steps) * Math.PI * 2) * Math.cos(lon) * Math.sin(tilt)) *
-                  radius
+              (Math.sin(((s + 1) / steps) * Math.PI * 2) * Math.cos(tilt) -
+                Math.cos(((s + 1) / steps) * Math.PI * 2) * Math.cos(lon) * Math.sin(tilt)) *
+              radius
             );
           }
         }
@@ -557,7 +626,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      drawHolographicGlobe();
+      const telemetry = soundEngine.getAudioTelemetry();
+      drawHolographicGlobe(telemetry);
 
       const catFilter = activeCategoryRef.current;
       const baseAlpha = isMobile ? 0.56 : 0.92;
@@ -663,7 +733,10 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           ctx.globalAlpha = 1;
         }
 
-        const haloRadius = n.radius * (isSpotlight ? 3.8 : 2.5);
+        const haloRadius =
+          n.radius *
+          (isSpotlight ? 3.8 : 2.5) *
+          (telemetry.active ? 1 + telemetry.mid * 0.45 : 1);
         const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloRadius);
         halo.addColorStop(0, n.glowColor);
         halo.addColorStop(1, 'transparent');
@@ -728,9 +801,18 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050810]"
       >
-        <div className="absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-emerald-500/[0.08] blur-[120px]" />
-        <div className="absolute -right-32 top-1/4 h-[500px] w-[500px] rounded-full bg-cyan-500/[0.07] blur-[130px]" />
-        <div className="absolute bottom-0 left-1/3 h-[460px] w-[460px] rounded-full bg-indigo-500/[0.06] blur-[130px]" />
+        <div
+          className={`absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full blur-[120px] transition-all duration-700 ${audioPlaying ? 'bg-emerald-500/[0.16] scale-110' : 'bg-emerald-500/[0.08]'
+            }`}
+        />
+        <div
+          className={`absolute -right-32 top-1/4 h-[500px] w-[500px] rounded-full blur-[130px] transition-all duration-700 ${audioPlaying ? 'bg-cyan-500/[0.14] scale-110' : 'bg-cyan-500/[0.07]'
+            }`}
+        />
+        <div
+          className={`absolute bottom-0 left-1/3 h-[460px] w-[460px] rounded-full blur-[130px] transition-all duration-700 ${audioPlaying ? 'bg-teal-500/[0.12]' : 'bg-indigo-500/[0.06]'
+            }`}
+        />
         <div
           className="absolute inset-0 opacity-[0.18]"
           style={{
@@ -756,11 +838,10 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         className="fixed bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0b101c]/80 px-2.5 py-1.5 font-mono text-[10.5px] tracking-wide text-slate-300/90 backdrop-blur-md transition hover:border-emerald-400/35 hover:text-white sm:bottom-3.5 sm:left-3.5 sm:px-3 sm:text-[11px]"
       >
         <span
-          className={`inline-block h-2 w-2 rounded-full ${
-            paused
+          className={`inline-block h-2 w-2 rounded-full ${paused
               ? 'bg-amber-400'
               : 'animate-pulse bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
-          }`}
+            }`}
         />
         <span className="sm:hidden">{paused ? 'PAUSED' : 'LIVE'}</span>
         <span className="hidden sm:inline">

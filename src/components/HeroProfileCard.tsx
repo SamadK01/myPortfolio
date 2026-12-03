@@ -88,17 +88,17 @@ export const HeroProfileCard: React.FC = () => {
   return (
     <aside
       data-physics-obstacle="true"
-      className="glass-card glass-card-interactive animate-bento flex h-full flex-col justify-between rounded-2xl p-6 [animation-delay:120ms]"
+      className="glass-card glass-card-interactive animate-bento flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6 [animation-delay:120ms]"
     >
       <div>
         {/* Executive Centered Portrait with Ambient Halo */}
         <div className="relative flex flex-col items-center text-center">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-4 h-44 w-44 rounded-full bg-gradient-to-tr from-emerald-500/20 via-cyan-500/15 to-sky-500/10 blur-2xl"
+            className="pointer-events-none absolute -top-4 h-40 w-40 rounded-full bg-gradient-to-tr from-emerald-500/20 via-cyan-500/15 to-sky-500/10 blur-2xl sm:h-44 sm:w-44"
           />
 
-          <div className="relative h-40 w-40 shrink-0 rounded-full p-[3px] shadow-[0_0_42px_rgba(16,185,129,0.28)]">
+          <div className="relative h-32 w-32 shrink-0 rounded-full p-[3px] shadow-[0_0_42px_rgba(16,185,129,0.28)] sm:h-40 sm:w-40">
             <div
               aria-hidden="true"
               className="avatar-gradient-ring absolute inset-0 rounded-full"
@@ -175,7 +175,7 @@ export const HeroProfileCard: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {PRODUCTION_IMPACT.map((item) => {
             const Icon = item.icon;
             return (

@@ -34,22 +34,22 @@ export const LiveSkillHudSection: React.FC<LiveSkillHudSectionProps> = ({
   return (
     <>
       {/* Subtle scroll-down prompt below the bento grid */}
-      <div className="relative z-10 -mt-2 flex justify-center pb-4">
+      <div className="relative z-10 mt-2 mb-6 flex justify-center px-4">
         <a
           href="#network-stage"
           onClick={() => soundEngine.playClick(560, 0.025)}
-          className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0a101d]/75 px-4 py-1.5 font-mono text-[11px] text-slate-300 backdrop-blur-md transition hover:border-emerald-400/40 hover:text-emerald-200"
+          className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0a101d]/75 px-4 py-1.5 font-mono text-[10.5px] text-slate-300 backdrop-blur-md transition hover:border-emerald-400/40 hover:text-emerald-200 sm:text-[11px]"
         >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
           <span>Scroll to interact with live skill topology</span>
-          <ChevronDown className="h-3.5 w-3.5 text-emerald-400" />
+          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
         </a>
       </div>
 
       {/* Unobstructed Open Physics Playground Viewport */}
       <section
         id="network-stage"
-        className="pointer-events-none relative z-10 mx-auto flex min-h-[84vh] w-full max-w-[1380px] flex-col justify-between px-4 pt-6 pb-20 sm:px-6 lg:px-8"
+        className="pointer-events-none relative z-10 mx-auto flex min-h-[74vh] w-full max-w-[1380px] flex-col justify-between gap-8 px-4 pt-6 pb-24 sm:min-h-[84vh] sm:px-6 sm:pt-10 sm:pb-24 lg:px-8"
       >
         {/* Top Floating Filter Bar */}
         <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#090e1a]/75 px-4 py-3 backdrop-blur-xl">

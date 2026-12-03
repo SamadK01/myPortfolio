@@ -753,7 +753,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         type="button"
         onClick={() => setPaused((prev) => !prev)}
         title={paused ? 'Resume physics simulation' : 'Pause physics simulation'}
-        className="fixed bottom-3.5 left-3.5 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0b101c]/80 px-3 py-1.5 font-mono text-[10.5px] tracking-wide text-slate-300/90 backdrop-blur-md transition hover:border-emerald-400/35 hover:text-white sm:text-[11px]"
+        className="fixed bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0b101c]/80 px-2.5 py-1.5 font-mono text-[10.5px] tracking-wide text-slate-300/90 backdrop-blur-md transition hover:border-emerald-400/35 hover:text-white sm:bottom-3.5 sm:left-3.5 sm:px-3 sm:text-[11px]"
       >
         <span
           className={`inline-block h-2 w-2 rounded-full ${
@@ -762,7 +762,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
               : 'animate-pulse bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
           }`}
         />
-        <span>
+        <span className="sm:hidden">{paused ? 'PAUSED' : 'LIVE'}</span>
+        <span className="hidden sm:inline">
           {paused
             ? 'SIMULATION PAUSED · click to resume'
             : 'LIVE SIMULATION · interactive physics graph'}

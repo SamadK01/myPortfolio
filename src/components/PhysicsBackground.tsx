@@ -30,10 +30,10 @@ interface ObstacleRect {
 }
 
 const CLUSTER_ANCHORS: Record<SkillCategory, { rx: number; ry: number }> = {
-  mobile: { rx: 0.16, ry: 0.24 },
-  offline: { rx: 0.84, ry: 0.22 },
-  fullstack: { rx: 0.84, ry: 0.78 },
-  devops: { rx: 0.16, ry: 0.78 },
+  mobile: { rx: 0.07, ry: 0.16 },
+  offline: { rx: 0.93, ry: 0.16 },
+  fullstack: { rx: 0.93, ry: 0.84 },
+  devops: { rx: 0.07, ry: 0.84 },
 };
 
 const OPEN_CLUSTER_ANCHORS: Record<SkillCategory, { rx: number; ry: number }> = {
@@ -365,7 +365,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           n.vy = -Math.abs(n.vy) * 0.75 - 0.15;
         }
 
-        const cardMargin = n.radius + 14;
+        const cardMargin = n.radius + 24;
         if (!isMobile) {
           for (let c = 0; c < obstacles.length; c++) {
             const box = obstacles[c];
@@ -373,7 +373,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
             const right = box.right + cardMargin;
             const top = box.top - cardMargin;
             const bottom = box.bottom + cardMargin;
-            const cushion = 18;
+            const cushion = 24;
 
             if (
               n.x > left - cushion &&
@@ -711,12 +711,28 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         ctx.restore();
       }
 
-      // Draw nodes & crisp labels
+      const isBehindObstacle = (x: number, y: number, pad = 10) => {
+        for (let c = 0; c < obstacles.length; c++) {
+          const box = obstacles[c];
+          if (
+            x > box.left - pad &&
+            x < box.right + pad &&
+            y > box.top - pad &&
+            y < box.bottom + pad
+          ) {
+            return true;
+          }
+        }
+        return false;
+      };
+
+      // Draw nodes & crisp labels (keep behind-card area calm & distraction-free)
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const isSpotlight = i === activeSpotlightIdx;
+        const behindCard = isBehindObstacle(n.x, n.y, 12);
+        const isSpotlight = i === activeSpotlightIdx && !behindCard;
         const matchesFilter = catFilter === 'all' || n.category === catFilter;
-        const nodeAlpha = matchesFilter ? baseAlpha : 0.2;
+        const nodeAlpha = behindCard ? 0.14 : matchesFilter ? baseAlpha : 0.2;
 
         ctx.save();
         ctx.globalAlpha = isSpotlight ? 1 : nodeAlpha;
@@ -760,7 +776,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           ctx.fill();
         }
 
-        if (!isMobile || isSpotlight || isLowerOpenZone) {
+        if (!behindCard && (!isMobile || isSpotlight || isLowerOpenZone)) {
           ctx.font = `${isSpotlight ? '600 12px' : '500 10.5px'} "JetBrains Mono", monospace`;
           ctx.textAlign = 'center';
           ctx.fillStyle = isSpotlight ? '#ffffff' : 'rgba(226, 232, 240, 0.76)';

@@ -77,13 +77,13 @@ export const App: React.FC = () => {
       />
       <AudioToggle />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1380px] items-center px-4 pt-20 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:min-h-[88vh] lg:px-8 lg:py-16">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1380px] items-center px-4 pt-20 pb-10 sm:px-6 sm:pt-20 sm:pb-12 lg:min-h-[88vh] lg:px-8 lg:py-12">
         <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-[300px_minmax(0,1fr)_345px] lg:gap-5 xl:grid-cols-[315px_minmax(0,1fr)_370px]">
-          {/* LEFT COLUMN: GitHub Activity + Experience Snapshot + Connect */}
+          {/* LEFT COLUMN: Connect (Top) + Experience Snapshot + GitHub Activity (Bottom) */}
           <div className="order-3 flex flex-col justify-between gap-4 lg:order-1">
-            <GitHubActivityCard />
-            <ExperienceSnapshotCard onOpenTerminal={() => setTerminalOpen(true)} />
             <ConnectCard onOpenTerminal={() => setTerminalOpen(true)} />
+            <ExperienceSnapshotCard onOpenTerminal={() => setTerminalOpen(true)} />
+            <GitHubActivityCard />
           </div>
 
           {/* CENTER COLUMN: 4 Interactive Cards + Published npm Packages */}

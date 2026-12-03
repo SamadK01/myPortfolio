@@ -33,7 +33,7 @@ export const ExperienceSnapshotCard: React.FC<ExperienceSnapshotCardProps> = ({
   return (
     <section
       data-physics-obstacle="true"
-      style={{ animationDelay: '90ms' }}
+      style={{ animationDelay: '110ms' }}
       className="glass-card glass-card-interactive animate-bento rounded-2xl p-5"
     >
       <div className="mb-3 flex items-center justify-between gap-2">

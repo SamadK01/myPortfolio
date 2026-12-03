@@ -110,15 +110,9 @@ export const TerminalPalette: React.FC<TerminalPaletteProps> = ({
 }) => {
   const [input, setInput] = useState('');
   const [showBanner, setShowBanner] = useState(true);
-  const [cmdHistory, setCmdHistory] = useState<string[]>(['help']);
+  const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyCursor, setHistoryCursor] = useState<number>(-1);
-  const [entries, setEntries] = useState<OutputEntry[]>(() => [
-    {
-      id: 1,
-      command: 'help',
-      lines: null, // rendered dynamically via renderHelp()
-    },
-  ]);
+  const [entries, setEntries] = useState<OutputEntry[]>([]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -632,7 +626,7 @@ export const TerminalPalette: React.FC<TerminalPaletteProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Samad Khalid Interactive Terminal"
-        className="crt-terminal flex h-[82vh] max-h-[680px] w-full max-w-4xl flex-col overflow-hidden rounded-xl font-mono text-xs sm:text-[13px]"
+        className="crt-terminal flex min-h-[340px] max-h-[82vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl font-mono text-xs sm:text-[13px]"
         onClick={(e) => {
           e.stopPropagation();
           const sel = window.getSelection()?.toString();
@@ -680,47 +674,60 @@ export const TerminalPalette: React.FC<TerminalPaletteProps> = ({
               </div>
               <div className="my-2.5 h-px w-full max-w-lg bg-emerald-500/25" />
               <div className="text-slate-400">
-                Type <span className="text-emerald-400">help</span> to see available commands.
+                Type{' '}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    executeCommand('help');
+                  }}
+                  className="text-emerald-400 underline decoration-emerald-400/40 transition hover:text-emerald-200"
+                >
+                  help
+                </button>{' '}
+                to see available commands.
               </div>
             </div>
           )}
 
           {/* Command History Log */}
-          <div className="space-y-4">
-            {entries.map((entry) => (
-              <div key={entry.id} className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-emerald-400">
-                    samad@wskcommerce:~$
-                  </span>
-                  <span className="text-slate-100">{entry.command}</span>
+          {entries.length > 0 && (
+            <div className="mb-3 space-y-4">
+              {entries.map((entry) => (
+                <div key={entry.id} className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-emerald-400">
+                      samad@wskcommerce:~$
+                    </span>
+                    <span className="text-slate-100">{entry.command}</span>
+                  </div>
+                  <div>{entry.lines}</div>
                 </div>
-                <div>{entry.id === 1 && entry.command === 'help' ? renderHelp() : entry.lines}</div>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
+
+          {/* Inline Active Shell Prompt (flows directly below banner/output) */}
+          <div className="flex items-center gap-2 pt-1">
+            <span className="shrink-0 font-semibold text-emerald-400">
+              samad@wskcommerce:~$
+            </span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => {
+                soundEngine.playKeyTick();
+                setInput(e.target.value);
+              }}
+              onKeyDown={handleKeyDown}
+              spellCheck={false}
+              autoComplete="off"
+              aria-label="Terminal command input"
+              className="w-full bg-transparent text-slate-100 caret-emerald-400 focus:outline-none"
+            />
           </div>
           <div ref={bottomRef} />
-        </div>
-
-        {/* Bottom Active Shell Prompt */}
-        <div className="relative z-10 flex items-center gap-2 border-t border-emerald-500/15 bg-[#050c08]/95 px-4 py-3 sm:px-6">
-          <span className="shrink-0 font-semibold text-emerald-400">
-            samad@wskcommerce:~$
-          </span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => {
-              soundEngine.playKeyTick();
-              setInput(e.target.value);
-            }}
-            onKeyDown={handleKeyDown}
-            spellCheck={false}
-            autoComplete="off"
-            aria-label="Terminal command input"
-            className="w-full bg-transparent text-slate-100 caret-emerald-400 focus:outline-none"
-          />
         </div>
       </div>
     </div>

@@ -29,13 +29,14 @@ export const ConnectCard: React.FC<ConnectCardProps> = ({ onOpenTerminal }) => {
   return (
     <section
       data-physics-obstacle="true"
-      style={{ animationDelay: '180ms' }}
+      style={{ animationDelay: '40ms' }}
       className="glass-card glass-card-interactive animate-bento relative rounded-2xl p-5"
     >
       <div className="mb-3.5 flex items-center justify-between">
         <h2 className="text-sm font-semibold tracking-tight text-slate-100">Connect</h2>
-        <span className="font-mono text-[10.5px] uppercase tracking-wider text-emerald-400/90">
-          Direct
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-emerald-300">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
+          Open to Work
         </span>
       </div>
 

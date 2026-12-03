@@ -28,11 +28,11 @@
   overflow: hidden;
   background: linear-gradient(
     165deg,
-    rgba(13, 21, 36, 0.58) 0%,
-    rgba(8, 13, 24, 0.56) 100%
+    rgba(11, 17, 30, 0.84) 0%,
+    rgba(7, 12, 22, 0.86) 100%
   );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     0 12px 40px -12px rgba(0, 0, 0, 0.65),

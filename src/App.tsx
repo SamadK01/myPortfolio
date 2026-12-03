@@ -6,12 +6,19 @@ import { ConnectCard } from './components/ConnectCard';
 import { ExperienceSnapshotCard } from './components/ExperienceSnapshotCard';
 import { GitHubActivityCard } from './components/GitHubActivityCard';
 import { HeroProfileCard } from './components/HeroProfileCard';
+import { LiveSkillHudSection } from './components/LiveSkillHudSection';
 import { PhysicsBackground } from './components/PhysicsBackground';
 import { ProjectModal } from './components/ProjectModal';
 import { SkillsGraphModal } from './components/SkillsGraphModal';
 import { TerminalPalette } from './components/TerminalPalette';
 import { UltraStoreModal } from './components/UltraStoreModal';
-import { PROJECTS, type ProjectItem, type SkillCategory } from './data/portfolio';
+import {
+  PROJECTS,
+  SKILL_NODES,
+  type ProjectItem,
+  type SkillCategory,
+  type SkillNodeMeta,
+} from './data/portfolio';
 import { soundEngine } from './utils/soundEngine';
 
 export const App: React.FC = () => {
@@ -20,6 +27,7 @@ export const App: React.FC = () => {
   const [ultraStoreOpen, setUltraStoreOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<SkillCategory | 'all'>('all');
+  const [activeSkill, setActiveSkill] = useState<SkillNodeMeta>(SKILL_NODES[0]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -59,10 +67,13 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050810] text-slate-100">
-      <PhysicsBackground activeCategory={activeCategory} />
+      <PhysicsBackground
+        activeCategory={activeCategory}
+        onActiveSkillChange={setActiveSkill}
+      />
       <AudioToggle />
 
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1380px] items-center px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:py-10">
+      <main className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-[1380px] items-center px-4 pt-16 pb-8 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-[300px_minmax(0,1fr)_345px] lg:gap-5 xl:grid-cols-[315px_minmax(0,1fr)_370px]">
           {/* LEFT COLUMN: GitHub Activity + Experience Snapshot + Connect */}
           <div className="order-3 flex flex-col justify-between gap-4 lg:order-1">
@@ -85,6 +96,14 @@ export const App: React.FC = () => {
           </div>
         </div>
       </main>
+
+      {/* Lower Open Interactive Physics Network Showcase */}
+      <LiveSkillHudSection
+        activeCategory={activeCategory}
+        onChangeCategory={setActiveCategory}
+        activeSkill={activeSkill}
+        onOpenFullGraph={() => setSkillsModalOpen(true)}
+      />
 
       {/* Bottom-right Ctrl + K Command Palette Shortcut Pill */}
       <button

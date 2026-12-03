@@ -9,6 +9,7 @@ import {
   Network,
   Package,
   Smartphone,
+  Sparkles,
   Store,
 } from 'lucide-react';
 import { NPM_PACKAGES, PROJECTS, type ProjectItem } from '../data/portfolio';
@@ -37,6 +38,28 @@ const GitHubMiniSvg: React.FC<{ className?: string }> = ({ className = 'h-3.5 w-
   </svg>
 );
 
+const MiniConstellationPreview: React.FC = () => (
+  <svg
+    viewBox="0 0 120 56"
+    className="hidden h-14 w-28 shrink-0 rounded-xl border border-white/[0.06] bg-slate-950/60 p-1.5 sm:block"
+    aria-hidden="true"
+  >
+    <g stroke="rgba(52, 211, 153, 0.35)" strokeWidth="1">
+      <line x1="22" y1="28" x2="54" y2="14" />
+      <line x1="22" y1="28" x2="52" y2="42" />
+      <line x1="54" y1="14" x2="88" y2="20" />
+      <line x1="52" y1="42" x2="88" y2="20" />
+      <line x1="52" y1="42" x2="98" y2="42" />
+      <line x1="88" y1="20" x2="98" y2="42" />
+    </g>
+    <circle cx="22" cy="28" r="4" fill="#10b981" className="animate-pulse" />
+    <circle cx="54" cy="14" r="3.2" fill="#06b6d4" />
+    <circle cx="52" cy="42" r="3.5" fill="#38bdf8" />
+    <circle cx="88" cy="20" r="4.2" fill="#10b981" />
+    <circle cx="98" cy="42" r="3" fill="#a78bfa" />
+  </svg>
+);
+
 const PROJECT_ICONS: Record<ProjectItem['id'], React.ReactNode> = {
   'skills-graph': <Network className="h-4 w-4 text-emerald-400" />,
   hireside: <Smartphone className="h-4 w-4 text-cyan-400" />,
@@ -50,6 +73,12 @@ const BADGE_CLASSES: Record<ProjectItem['badgeTone'], string> = {
   sky: 'border-sky-400/25 bg-sky-500/10 text-sky-300',
   violet: 'border-violet-400/25 bg-violet-500/10 text-violet-300',
 };
+
+const SAAS_PILLS = [
+  { name: 'WSK Commerce', sub: 'Retail POS & ERP', url: 'https://wskcommerce.com' },
+  { name: 'SKademy ERP', sub: '4-Portal School', url: 'https://skademy.wskcommerce.com' },
+  { name: 'ToolPact', sub: 'Free Web Tools', url: 'https://tools.wskcommerce.com/' },
+];
 
 export const CenterColumn: React.FC<CenterColumnProps> = ({
   onSelectProject,
@@ -82,7 +111,7 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
   return (
     <div className="flex flex-col gap-3.5">
       {/* 4 Stacked Interactive Feature / Project Cards */}
-      {PROJECTS.map((project) => (
+      {PROJECTS.map((project, index) => (
         <div
           key={project.id}
           role="button"
@@ -99,17 +128,21 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
               onSelectProject(project);
             }
           }}
-          className="glass-card glass-card-interactive group w-full cursor-pointer rounded-2xl p-4.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50"
+          style={{ animationDelay: `${60 + index * 55}ms` }}
+          className="glass-card glass-card-interactive animate-bento group w-full cursor-pointer rounded-2xl p-4.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-slate-900/80 transition group-hover:border-emerald-400/30 group-hover:bg-slate-900">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-slate-900/80 shadow-inner transition group-hover:border-emerald-400/35 group-hover:bg-slate-900">
                 {PROJECT_ICONS[project.id]}
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[15px] font-semibold tracking-tight text-slate-100 transition group-hover:text-white">
+                  <span className="font-mono text-[10px] text-slate-500">
+                    0{index + 1}
+                  </span>
+                  <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-slate-100 transition group-hover:text-white">
                     {project.title}
                   </h2>
                   <span
@@ -123,8 +156,37 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
                   {project.subtitle}
                 </p>
 
-                {/* Direct Store / Live SaaS Links with official SVG icons */}
-                {project.storeLinks && project.storeLinks.length > 0 ? (
+                {/* Bespoke Card 03: 3-tile Live SaaS & Free Tools showcase */}
+                {project.id === 'saas-suite' ? (
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {SAAS_PILLS.map((item) => (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          soundEngine.playClick(600, 0.025);
+                        }}
+                        className="group/pill flex items-center justify-between gap-1.5 rounded-lg border border-white/[0.07] bg-slate-950/55 px-2.5 py-2 transition hover:border-emerald-400/45 hover:bg-emerald-500/10"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
+                            <span className="truncate font-mono text-[11px] font-semibold text-slate-100 group-hover/pill:text-emerald-200">
+                              {item.name}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 truncate pl-3 font-mono text-[9.5px] text-slate-400">
+                            {item.sub}
+                          </div>
+                        </div>
+                        <ArrowUpRight className="h-3 w-3 shrink-0 text-slate-500 transition group-hover/pill:text-emerald-300" />
+                      </a>
+                    ))}
+                  </div>
+                ) : project.storeLinks && project.storeLinks.length > 0 ? (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {project.storeLinks.map((link) => (
                       <a
@@ -168,9 +230,12 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
               </div>
             </div>
 
-            <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.02] text-slate-400 transition group-hover:border-emerald-400/35 group-hover:bg-emerald-500/10 group-hover:text-emerald-300">
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
+            <div className="flex shrink-0 items-center gap-2.5">
+              {project.id === 'skills-graph' && <MiniConstellationPreview />}
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.02] text-slate-400 transition group-hover:border-emerald-400/40 group-hover:bg-emerald-500/15 group-hover:text-emerald-300">
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </div>
           </div>
         </div>
       ))}
@@ -178,16 +243,20 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
       {/* Bottom Section: PUBLISHED OPEN-SOURCE NPM PACKAGES */}
       <section
         data-physics-obstacle="true"
-        className="glass-card glass-card-interactive rounded-2xl p-5"
+        style={{ animationDelay: '280ms' }}
+        className="glass-card glass-card-interactive animate-bento rounded-2xl p-5"
       >
-        <div className="mb-3.5 flex items-center justify-between gap-2">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Layers className="h-3.5 w-3.5 text-emerald-400" />
             <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
               OPEN SOURCE &amp; NPM PACKAGES
             </h3>
           </div>
-          <span className="font-mono text-[10.5px] text-slate-500">3 published</span>
+          <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-emerald-300/80">
+            <Sparkles className="h-3 w-3" />
+            <span>3 published</span>
+          </span>
         </div>
 
         <div className="divide-y divide-white/[0.06]">
@@ -201,26 +270,27 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
                 onClick={
                   isUltraStore
                     ? () => {
-                      soundEngine.playModalOpen();
-                      onOpenUltraStore();
-                    }
+                        soundEngine.playModalOpen();
+                        onOpenUltraStore();
+                      }
                     : undefined
                 }
                 onKeyDown={
                   isUltraStore
                     ? (e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        soundEngine.playModalOpen();
-                        onOpenUltraStore();
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          soundEngine.playModalOpen();
+                          onOpenUltraStore();
+                        }
                       }
-                    }
                     : undefined
                 }
-                className={`group flex flex-col gap-2 py-3 first:pt-1 last:pb-0 ${isUltraStore
-                    ? 'cursor-pointer rounded-xl px-2 -mx-2 transition hover:bg-emerald-500/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50'
+                className={`group flex flex-col gap-1.5 py-3 first:pt-1 last:pb-0 ${
+                  isUltraStore
+                    ? '-mx-2 cursor-pointer rounded-xl px-2 transition hover:bg-emerald-500/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50'
                     : ''
-                  }`}
+                }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -236,7 +306,7 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
                     >
                       <Package className="h-3.5 w-3.5 shrink-0 text-emerald-400/80" />
                       <span className="truncate">{pkg.name}</span>
-                      <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-normal text-amber-300">
+                      <span className="rounded bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
                         {pkg.stars}
                       </span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60 transition group-hover:opacity-100" />

@@ -3,6 +3,7 @@ import { Terminal } from 'lucide-react';
 import { AudioToggle } from './components/AudioToggle';
 import { CenterColumn } from './components/CenterColumn';
 import { ConnectCard } from './components/ConnectCard';
+import { ExperienceSnapshotCard } from './components/ExperienceSnapshotCard';
 import { GitHubActivityCard } from './components/GitHubActivityCard';
 import { HeroProfileCard } from './components/HeroProfileCard';
 import { PhysicsBackground } from './components/PhysicsBackground';
@@ -30,8 +31,22 @@ export const App: React.FC = () => {
         });
       }
     };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      const card = target?.closest<HTMLElement>('.glass-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('pointermove', handlePointerMove);
+    };
   }, []);
 
   const handleSelectProject = (project: ProjectItem) => {
@@ -43,20 +58,21 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#070b12] text-slate-100">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050810] text-slate-100">
       <PhysicsBackground activeCategory={activeCategory} />
       <AudioToggle />
 
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1360px] items-center px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid w-full grid-cols-1 items-start gap-4 lg:grid-cols-[295px_minmax(0,1fr)_345px] lg:gap-5 xl:grid-cols-[310px_minmax(0,1fr)_375px]">
-          {/* LEFT COLUMN: GitHub Activity + Connect */}
-          <div className="order-3 flex flex-col gap-4 lg:order-1">
+      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1380px] items-center px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:py-10">
+        <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-[300px_minmax(0,1fr)_345px] lg:gap-5 xl:grid-cols-[315px_minmax(0,1fr)_370px]">
+          {/* LEFT COLUMN: GitHub Activity + Experience Snapshot + Connect */}
+          <div className="order-3 flex flex-col justify-between gap-4 lg:order-1">
             <GitHubActivityCard />
+            <ExperienceSnapshotCard onOpenTerminal={() => setTerminalOpen(true)} />
             <ConnectCard onOpenTerminal={() => setTerminalOpen(true)} />
           </div>
 
           {/* CENTER COLUMN: 4 Interactive Cards + Published npm Packages */}
-          <div className="order-2 lg:order-2">
+          <div className="order-2 flex flex-col justify-between lg:order-2">
             <CenterColumn
               onSelectProject={handleSelectProject}
               onOpenUltraStore={() => setUltraStoreOpen(true)}
@@ -78,13 +94,13 @@ export const App: React.FC = () => {
           setTerminalOpen(true);
         }}
         title="Open interactive Terminal & Command Palette (Ctrl+K)"
-        className="fixed right-3.5 bottom-3.5 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0b101c]/80 px-3 py-1.5 font-mono text-[10.5px] tracking-wide text-slate-300/90 backdrop-blur-md transition hover:border-emerald-400/35 hover:text-white hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.45)] sm:text-[11px]"
+        className="fixed right-3.5 bottom-3.5 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#090e1a]/85 px-3 py-1.5 font-mono text-[10.5px] tracking-wide text-slate-300/90 backdrop-blur-md transition hover:border-emerald-400/35 hover:text-white hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.45)] sm:text-[11px]"
       >
         <Terminal className="h-3.5 w-3.5 text-emerald-400" />
         <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
           Ctrl + K
         </kbd>
-        <span className="hidden sm:inline text-slate-400">Command Palette</span>
+        <span className="hidden text-slate-400 sm:inline">Command Palette</span>
       </button>
 
       {/* Interactive Skills Graph Modal */}

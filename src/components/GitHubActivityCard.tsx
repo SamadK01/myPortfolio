@@ -90,7 +90,7 @@ export const GitHubActivityCard: React.FC = () => {
   return (
     <section
       data-physics-obstacle="true"
-      className="glass-card glass-card-interactive rounded-2xl p-5"
+      className="glass-card glass-card-interactive animate-bento rounded-2xl p-5"
     >
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

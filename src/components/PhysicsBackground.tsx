@@ -625,7 +625,7 @@ export const PhysicsBackground: React.FC<{
       {/* Ambient background glow gradients */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070b12]"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050810]"
       >
         <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-emerald-500/[0.06] blur-[120px]" />
         <div className="absolute -right-32 top-1/4 h-[460px] w-[460px] rounded-full bg-cyan-500/[0.05] blur-[130px]" />

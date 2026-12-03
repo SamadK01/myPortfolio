@@ -29,7 +29,8 @@ export const ConnectCard: React.FC<ConnectCardProps> = ({ onOpenTerminal }) => {
   return (
     <section
       data-physics-obstacle="true"
-      className="glass-card glass-card-interactive relative rounded-2xl p-5"
+      style={{ animationDelay: '180ms' }}
+      className="glass-card glass-card-interactive animate-bento relative rounded-2xl p-5"
     >
       <div className="mb-3.5 flex items-center justify-between">
         <h2 className="text-sm font-semibold tracking-tight text-slate-100">Connect</h2>

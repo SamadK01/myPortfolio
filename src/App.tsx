@@ -10,7 +10,7 @@ import { LiveSkillHudSection } from './components/LiveSkillHudSection';
 import { PhysicsBackground } from './components/PhysicsBackground';
 import { ProjectModal } from './components/ProjectModal';
 import { SkillsGraphModal } from './components/SkillsGraphModal';
-import { TerminalPalette } from './components/TerminalPalette';
+import { TerminalPalette, type SiteTheme } from './components/TerminalPalette';
 import { UltraStoreModal } from './components/UltraStoreModal';
 import {
   PROJECTS,
@@ -28,6 +28,7 @@ export const App: React.FC = () => {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<SkillCategory | 'all'>('all');
   const [activeSkill, setActiveSkill] = useState<SkillNodeMeta>(SKILL_NODES[0]);
+  const [siteTheme, setSiteTheme] = useState<SiteTheme>('emerald');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -66,7 +67,10 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050810] text-slate-100">
+    <div
+      data-theme={siteTheme}
+      className="relative min-h-screen w-full overflow-x-hidden bg-[#050810] text-slate-100"
+    >
       <PhysicsBackground
         activeCategory={activeCategory}
         onActiveSkillChange={setActiveSkill}
@@ -148,6 +152,8 @@ export const App: React.FC = () => {
       <TerminalPalette
         isOpen={terminalOpen}
         onClose={() => setTerminalOpen(false)}
+        currentTheme={siteTheme}
+        onChangeTheme={setSiteTheme}
         onOpenSkillsGraph={() => {
           const skillsProject = PROJECTS.find((p) => p.id === 'skills-graph');
           if (skillsProject) setSkillsModalOpen(true);

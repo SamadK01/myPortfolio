@@ -107,6 +107,53 @@
     0 0 48px -10px rgba(16, 185, 129, 0.18);
 }
 
+.crt-terminal {
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08), transparent 60%),
+    #040906;
+  border: 1px solid rgba(34, 197, 94, 0.42);
+  box-shadow:
+    0 0 55px -10px rgba(16, 185, 129, 0.38),
+    0 28px 70px -12px rgba(0, 0, 0, 0.92),
+    inset 0 0 36px rgba(16, 185, 129, 0.04);
+}
+
+.crt-terminal::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.45;
+  z-index: 2;
+}
+
+/* Optional live site theme overrides triggered via terminal `theme [name]` */
+[data-theme='cyan'] .glass-card-interactive:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.78),
+    0 0 30px -6px rgba(6, 182, 212, 0.25);
+}
+[data-theme='violet'] .glass-card-interactive:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.78),
+    0 0 30px -6px rgba(139, 92, 246, 0.25);
+}
+[data-theme='amber'] .glass-card-interactive:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.78),
+    0 0 30px -6px rgba(245, 158, 11, 0.25);
+}
+
 @keyframes ring-spin {
   0% {
     transform: rotate(0deg);

@@ -77,7 +77,8 @@ const BADGE_CLASSES: Record<ProjectItem['badgeTone'], string> = {
 const SAAS_PILLS = [
   { name: 'WSK Commerce', sub: 'Retail POS & ERP', url: 'https://wskcommerce.com' },
   { name: 'SKademy ERP', sub: '4-Portal School', url: 'https://skademy.wskcommerce.com' },
-  { name: 'ToolPact', sub: 'Free Web Tools', url: 'https://tools.wskcommerce.com/' },
+  { name: 'ToolPact', sub: 'Free Web & App', url: 'https://tools.wskcommerce.com/' },
+  { name: 'Anjum Art Press', sub: 'Printing & Packaging', url: 'https://anjumpress.com/' },
 ];
 
 export const CenterColumn: React.FC<CenterColumnProps> = ({
@@ -156,9 +157,9 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
                   {project.subtitle}
                 </p>
 
-                {/* Bespoke Card 03: 3-tile Live SaaS & Free Tools showcase */}
+                {/* Bespoke Card 03: 4-tile Live SaaS, Free Tools & Client Web showcase */}
                 {project.id === 'saas-suite' ? (
-                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {SAAS_PILLS.map((item) => (
                       <a
                         key={item.url}

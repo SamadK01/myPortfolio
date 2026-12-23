@@ -213,6 +213,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         nodes[dragIdx].y = Math.max(40, Math.min(height - 40, e.clientY));
         nodes[dragIdx].vx = 0;
         nodes[dragIdx].vy = 0;
+        const panX = (e.clientX / Math.max(1, width)) * 2 - 1;
+        soundEngine.triggerKineticSwell(panX, 0.72);
       }
     };
 
@@ -248,8 +250,11 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
     const audioRipples: Array<{ radius: number; alpha: number; color: string }> = [];
     let lastRippleMs = 0;
 
-    const stepPhysics = () => {
-      time += 0.016;
+    const stepPhysics = (telemetry: AudioTelemetry) => {
+      const musicMotionBoost = telemetry.active
+        ? 1 + telemetry.bass * 0.42 + telemetry.mid * 0.28
+        : 1;
+      time += 0.016 * musicMotionBoost;
       const padding = 40;
       const anchorTable = isLowerOpenZone ? OPEN_CLUSTER_ANCHORS : CLUSTER_ANCHORS;
 
@@ -258,15 +263,18 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         if (i === dragIdx) continue;
         const n = nodes[i];
         const anchor = anchorTable[n.category];
-        const spreadR = isLowerOpenZone ? (isMobile ? 65 : 135) : isMobile ? 45 : 95;
+        const breathOffset = telemetry.active ? telemetry.bass * 18 : 0;
+        const spreadR =
+          (isLowerOpenZone ? (isMobile ? 65 : 135) : isMobile ? 45 : 95) + breathOffset;
         const targetX = anchor.rx * width + Math.cos(time * 0.32 + n.phase) * spreadR;
         const targetY = anchor.ry * height + Math.sin(time * 0.26 + n.phase) * spreadR;
 
         n.vx += (targetX - n.x) * (isLowerOpenZone ? 0.0014 : 0.0005);
         n.vy += (targetY - n.y) * (isLowerOpenZone ? 0.0014 : 0.0005);
 
-        n.vx += Math.sin(time * 0.85 + n.phase) * 0.009;
-        n.vy += Math.cos(time * 0.78 + n.phase) * 0.009;
+        const driftAmp = 0.009 * (telemetry.active ? 1 + telemetry.mid * 0.65 : 1);
+        n.vx += Math.sin(time * 0.85 + n.phase) * driftAmp;
+        n.vy += Math.cos(time * 0.78 + n.phase) * driftAmp;
       }
 
       // 2. Link spring forces
@@ -451,19 +459,48 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
         }
       }
 
-      // 6. Advance data pulses & emit synchronized chime
+      // 6. Advance data pulses & emit stereo-panned cluster harmonic chime
+      const pulseSpeedBoost = telemetry.active
+        ? 1 + telemetry.mid * 1.15 + telemetry.beatTrigger * 0.85
+        : 1;
       for (let i = 0; i < pulses.length; i++) {
         const p = pulses[i];
-        p.progress += p.speed;
+        p.progress += p.speed * pulseSpeedBoost;
         if (p.progress >= 1) {
+          const completedEdge = edges[p.edgeIdx];
           p.progress = 0;
           p.edgeIdx = Math.floor(Math.random() * edges.length);
           p.reverse = Math.random() > 0.5;
-          if (i === 0) {
-            soundEngine.playDataPulsePing(p.edgeIdx);
+          if (i < 3 && completedEdge) {
+            const targetNode = nodes[p.reverse ? completedEdge.sourceIdx : completedEdge.targetIdx];
+            if (targetNode) {
+              const panX = (targetNode.x / Math.max(1, width)) * 2 - 1;
+              soundEngine.playDataPulsePing(p.edgeIdx, panX, targetNode.category);
+            }
           }
         }
       }
+
+      // 7. Feed smoothed physics kinetic energy back into the soundscape engine
+      let totalSpeed = 0;
+      for (let i = 0; i < nodes.length; i++) {
+        totalSpeed += Math.hypot(nodes[i].vx, nodes[i].vy);
+      }
+      const avgSpeed = totalSpeed / Math.max(1, nodes.length);
+      const kineticEnergy = Math.min(1, avgSpeed / 1.15);
+      const mouseNormX = mouse.active ? (mouse.x / Math.max(1, width)) * 2 - 1 : 0;
+      const focusIdx = hoveredIdx >= 0 ? hoveredIdx : autoSpotlightIdx;
+      const effectiveCategory =
+        activeCategoryRef.current !== 'all'
+          ? activeCategoryRef.current
+          : nodes[focusIdx]?.category ?? 'all';
+
+      soundEngine.updatePhysicsTelemetry({
+        kineticEnergy,
+        mouseNormX,
+        openZone: isLowerOpenZone,
+        activeCategory: effectiveCategory,
+      });
     };
 
     const drawHolographicGlobe = (telemetry: AudioTelemetry) => {
@@ -624,9 +661,8 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
       ctx.restore();
     };
 
-    const draw = () => {
+    const draw = (telemetry: AudioTelemetry) => {
       ctx.clearRect(0, 0, width, height);
-      const telemetry = soundEngine.getAudioTelemetry();
       drawHolographicGlobe(telemetry);
 
       const catFilter = activeCategoryRef.current;
@@ -664,20 +700,21 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
           a.category === catFilter ||
           b.category === catFilter;
 
+        const baseLineAlpha = matchesFilter
+          ? isMobile
+            ? 0.14
+            : 0.25
+          : 0.05;
         const alpha = isHighlighted
-          ? 0.72
-          : matchesFilter
-            ? isMobile
-              ? 0.14
-              : 0.25
-            : 0.05;
+          ? 0.72 + (telemetry.active ? telemetry.mid * 0.22 : 0)
+          : baseLineAlpha + (telemetry.active && matchesFilter ? telemetry.mid * 0.14 : 0);
 
         const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
         grad.addColorStop(0, a.color);
         grad.addColorStop(1, b.color);
 
         ctx.save();
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = Math.min(1, alpha);
         ctx.strokeStyle = grad;
         ctx.lineWidth = isHighlighted ? 1.85 : 1.05;
         ctx.beginPath();
@@ -688,6 +725,7 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
       }
 
       // Draw glowing data pulses
+      const pulseGlowRadius = telemetry.active ? 11 + telemetry.high * 6 : 11;
       for (let i = 0; i < pulses.length; i++) {
         const p = pulses[i];
         const edge = edges[p.edgeIdx];
@@ -700,13 +738,13 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
 
         ctx.save();
         ctx.globalAlpha = isMobile ? 0.55 : 0.95;
-        const glow = ctx.createRadialGradient(px, py, 0, px, py, 11);
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, pulseGlowRadius);
         glow.addColorStop(0, '#ffffff');
         glow.addColorStop(0.35, t < 0.5 ? a.color : b.color);
         glow.addColorStop(1, 'transparent');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(px, py, 11, 0, Math.PI * 2);
+        ctx.arc(px, py, pulseGlowRadius, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -788,10 +826,11 @@ export const PhysicsBackground: React.FC<PhysicsBackgroundProps> = ({
     };
 
     const loop = () => {
+      const telemetry = soundEngine.getAudioTelemetry();
       if (!pausedRef.current) {
-        stepPhysics();
+        stepPhysics(telemetry);
       }
-      draw();
+      draw(telemetry);
       rafId = window.requestAnimationFrame(loop);
     };
 

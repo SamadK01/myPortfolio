@@ -8,6 +8,7 @@ import {
   NPM_PACKAGES,
   PROFILE,
   SAAS_SUITE,
+  SERVICES,
   SKILL_NODES,
 } from '../data/portfolio';
 import { soundEngine } from '../utils/soundEngine';
@@ -44,6 +45,7 @@ const HELP_ITEMS: Array<{ cmd: string; desc: string }> = [
   { cmd: 'cat experience.log', desc: 'career & leadership history' },
   { cmd: 'cat npm.json', desc: 'published npm libraries' },
   { cmd: 'cat certs.md', desc: 'certifications & education' },
+  { cmd: 'services', desc: 'architecture & mobile consulting' },
   { cmd: 'date', desc: 'world capitals time' },
   { cmd: 'date [city]', desc: 'time in a specific city' },
   { cmd: 'contact', desc: 'contact info' },
@@ -62,6 +64,7 @@ const AUTOCOMPLETE_CMDS = [
   'cat experience.log',
   'cat npm.json',
   'cat certs.md',
+  'services',
   'date',
   'date karachi',
   'date dubai',
@@ -248,6 +251,56 @@ export const TerminalPalette: React.FC<TerminalPaletteProps> = ({
             </div>
           </div>
 
+          <div className="rounded border border-emerald-500/20 bg-emerald-950/20 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-emerald-300">
+                safco-ecredit/ (SAFCO Microfinance)
+              </span>
+              <span className="text-[11px] text-sky-300">Google Play Live</span>
+            </div>
+            <div className="mt-1 text-slate-300">
+              E-banking &amp; micro-loan client app with encrypted offline SQLite, biometric login, and automated loan pipelines.
+            </div>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.verge.safco_ecredit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-[11px] text-emerald-400 underline"
+            >
+              Google Play (com.verge.safco_ecredit) ↗
+            </a>
+          </div>
+
+          <div className="rounded border border-emerald-500/20 bg-emerald-950/20 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-emerald-300">
+                toolspact-mobile/ (Private Pocket Utility Suite)
+              </span>
+              <span className="text-[11px] text-sky-300">24 Tools · 17 Offline</span>
+            </div>
+            <div className="mt-1 text-slate-300">
+              React Native mobile utility app: Compress Image, PDF Hub, Doc Scanner, Remove BG (AI/Web), Video Compressor across Images, PDFs, Docs, Dev &amp; Excel.
+            </div>
+            <div className="mt-1 flex flex-wrap gap-3 text-[11px]">
+              <a
+                href="https://tools.wskcommerce.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sky-300 underline"
+              >
+                tools.wskcommerce.com ↗
+              </a>
+              <a
+                href="https://github.com/SamadK01/toolspact-mobile-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 underline"
+              >
+                GitHub Repo ↗
+              </a>
+            </div>
+          </div>
+
           {SAAS_SUITE.map((s) => (
             <div
               key={s.id}
@@ -314,6 +367,25 @@ export const TerminalPalette: React.FC<TerminalPaletteProps> = ({
             <div key={g.label}>
               <span className="text-sky-300">{g.label}: </span>
               <span className="text-slate-300">{g.items.join(' · ')}</span>
+            </div>
+          ))}
+          <div>
+            <span className="text-sky-300">Additional SDKs &amp; QA: </span>
+            <span className="text-slate-300">
+              Flutter · Biometric Auth · AES-256 Encryption · Google Maps SDK · Google Login · Jest · Detox · Flipper · Kotlin &amp; Swift (working knowledge)
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    if (lower === 'services') {
+      return (
+        <div className="space-y-2">
+          {SERVICES.map((srv) => (
+            <div key={srv.title} className="border-l border-emerald-500/40 pl-3">
+              <div className="font-semibold text-emerald-300">{srv.title}</div>
+              <div className="text-slate-300">{srv.detail}</div>
             </div>
           ))}
         </div>

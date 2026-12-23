@@ -31,7 +31,7 @@ export interface ProjectItem {
 }
 
 export interface SaasProduct {
-  id: 'wsk-commerce' | 'skademy' | 'toolpact';
+  id: 'wsk-commerce' | 'skademy' | 'toolpact' | 'anjum-press';
   name: string;
   tagline: string;
   badge: string;
@@ -44,7 +44,15 @@ export interface SaasProduct {
 }
 
 export interface LabProject {
-  id: 'whisper' | 'pakbazaar' | 'moviemate' | 'karza';
+  id:
+    | 'storevision-ai'
+    | 'hisab-ledger'
+    | 'spendwise-ai'
+    | 'ai-smarts'
+    | 'karza'
+    | 'whisper'
+    | 'pakbazaar'
+    | 'moviemate';
   name: string;
   category: string;
   tagline: string;
@@ -52,15 +60,20 @@ export interface LabProject {
   stack: string[];
   highlights: string[];
   repoUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
 export interface HiresideAppTab {
-  id: 'job-seeker' | 'recruiter';
+  id: 'job-seeker' | 'recruiter' | 'safco-ecredit' | 'toolspact-mobile';
   name: string;
   tagline: string;
   badge: string;
-  playStoreUrl: string;
-  appStoreUrl: string;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
+  webUrl?: string;
+  webLabel?: string;
+  githubUrl?: string;
   summary: string;
   stack: string[];
   highlights: string[];
@@ -168,7 +181,7 @@ export const SKILL_NODES: SkillNodeMeta[] = [
     radius: 11,
     years: '5+ yrs',
     proficiency: 97,
-    projects: ['Hireside Job Seeker', 'Hireside Recruiter', 'PakBazaar', 'MovieMate'],
+    projects: ['Hireside Job Seeker', 'Hireside Recruiter', 'Safco eCredit', 'PakBazaar'],
     summary: 'Cross-platform iOS & Android apps shipped end-to-end from architecture to store release.',
     connections: ['typescript', 'hermes', 'jsi-mmkv', 'expo', 'native-modules', 'reanimated', 'sqlite'],
   },
@@ -268,8 +281,8 @@ export const SKILL_NODES: SkillNodeMeta[] = [
     radius: 9.5,
     years: '3+ yrs',
     proficiency: 93,
-    projects: ['Hireside Job Seeker', 'MovieMate'],
-    summary: 'Local relational persistence enabling reliable offline-first operation in low connectivity.',
+    projects: ['Hireside Job Seeker', 'Safco eCredit', 'MovieMate'],
+    summary: 'Encrypted local relational persistence enabling reliable offline-first operation in low connectivity.',
     connections: ['react-native', 'offline-sync', 'rest-apis'],
   },
   {
@@ -310,8 +323,8 @@ export const SKILL_NODES: SkillNodeMeta[] = [
     radius: 9,
     years: '3+ yrs',
     proficiency: 92,
-    projects: ['Hireside Job Seeker', 'MovieMate', 'WSK Commerce'],
-    summary: 'Queued mutations, background reconciliation, and JWT-secured sync pipelines.',
+    projects: ['Hireside Job Seeker', 'Safco eCredit', 'WSK Commerce'],
+    summary: 'Queued mutations, background reconciliation, biometric-locked sync, and JWT pipelines.',
     connections: ['sqlite', 'zustand', 'rest-apis', 'socketio'],
   },
   {
@@ -468,7 +481,7 @@ export const SKILL_NODES: SkillNodeMeta[] = [
     radius: 8,
     years: '4+ yrs',
     proficiency: 93,
-    projects: ['Hireside Job Seeker', 'Hireside Recruiter'],
+    projects: ['Hireside Job Seeker', 'Hireside Recruiter', 'Safco eCredit'],
     summary: 'AAB release tracks, staged rollouts, and Play Store production releases.',
     connections: ['fastlane', 'native-modules'],
   },
@@ -520,16 +533,21 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'hireside',
-    title: 'Hireside Apps (Job Seeker & B2B Recruiter)',
-    subtitle: 'Live on Google Play & App Store — React Native, TypeScript, offline-first SQLite, JWT, FCM & request batching',
-    badge: 'App Store & Play Store',
+    title: 'Production Mobile Apps (Hireside, Safco & ToolsPact)',
+    subtitle: 'Job Seeker, B2B Recruiter, Safco Microfinance eCredit & ToolsPact Pocket Utility Mobile App',
+    badge: '4 Mobile Apps',
     badgeTone: 'cyan',
-    metrics: ['Hermes Bytecode', 'Offline-First SQLite', 'Fastlane CI/CD'],
-    tags: ['React Native', 'TypeScript', 'SQLite', 'JWT Auth', 'FCM', 'Deep Linking'],
+    metrics: ['Hermes Bytecode', 'Offline SQLite & AI', 'Biometric & FCM'],
+    tags: ['React Native', 'TypeScript', 'Flutter', 'SQLite', 'Offline Tools', 'Fastlane'],
     storeLinks: [
       {
         label: 'Google Play',
         url: 'https://play.google.com/store/search?q=HireSide%20Verge&c=apps',
+        platform: 'play',
+      },
+      {
+        label: 'Safco eCredit',
+        url: 'https://play.google.com/store/apps/details?id=com.verge.safco_ecredit',
         platform: 'play',
       },
       {
@@ -538,61 +556,63 @@ export const PROJECTS: ProjectItem[] = [
         platform: 'apple',
       },
       {
-        label: 'dev.hireside.com',
-        url: 'https://dev.hireside.com/',
+        label: 'ToolsPact',
+        url: 'https://tools.wskcommerce.com/',
         platform: 'web',
       },
     ],
     description:
-      'Dual-sided production mobile apps (Hireside Job Seeker & Hireside Recruiter) architected and shipped end-to-end to Google Play and App Store at Verge Systems.',
+      'Production cross-platform mobile applications engineered in React Native, TypeScript & Flutter — spanning Hireside recruitment on App Store & Google Play, Safco eCredit microfinance e-banking, and ToolsPact Private Pocket Utility Suite (24 tools · 17 offline · 7 AI & Web).',
     highlights: [
-      'Hireside Job Seeker: Real-time job listings, advanced filtering, JWT authentication, FCM push notifications, and offline-first local SQLite sync.',
-      'Hireside Recruiter: B2B candidate management, interview scheduling, calendar sync, secure document upload, deep linking for job sharing, and pagination/caching/request batching.',
-      'Performance & Release: Hermes engine tuning, code splitting, and automated CI/CD pipelines via GitHub Actions & Fastlane.',
+      'Hireside Job Seeker & B2B Recruiter: Real-time job discovery, candidate pipelines, interview scheduling, JWT auth, FCM push notifications, deep linking, and offline-first SQLite sync.',
+      'Safco eCredit (Microfinance): E-banking & micro-loan client app for SAFCO Support Foundation featuring encrypted SQLite storage, biometric auth, repayment schedules, and loan tracking.',
+      'ToolsPact Mobile App: Private Pocket Utility Suite with 24 tools (17 100% offline tools + 7 AI & Web utilities) covering Image Compression, PDF Hub, Doc Scanner, Remove BG, Video Compression, Dev & Excel tools.',
     ],
     architecture: [
       { label: 'Runtime & Bundling', value: 'Hermes Engine + Lazy Loading' },
-      { label: 'Offline Engine', value: 'Local SQLite + Sync Queue' },
-      { label: 'Auth & Push', value: 'JWT Auth + Firebase FCM' },
+      { label: 'Offline Engine', value: 'Encrypted SQLite + On-Device Tools' },
+      { label: 'Auth & Security', value: 'JWT Auth + Biometric + FCM' },
       { label: 'CI/CD Release', value: 'GitHub Actions + Fastlane' },
     ],
   },
   {
     id: 'saas-suite',
-    title: 'Live Multi-Tenant SaaS & Free Tools',
-    subtitle: 'WSK Commerce ERP, SKademy 4-portal School Management & ToolPact free client-side tools',
-    badge: '3 Live Products',
+    title: 'Live SaaS, Free Tools & Client Platforms',
+    subtitle: 'WSK Commerce ERP, SKademy 4-Portal ERP, ToolPact Free Tools & Anjum Art Press',
+    badge: '4 Live Platforms',
     badgeTone: 'emerald',
-    metrics: ['wskcommerce.com', 'skademy.wskcommerce.com', 'tools.wskcommerce.com'],
-    tags: ['Multi-Tenant SaaS', 'React / Next.js', 'Node.js', 'Free Browser Tools'],
+    metrics: ['wskcommerce.com', 'skademy.wskcommerce.com', 'tools.wskcommerce.com', 'anjumpress.com'],
+    tags: ['Multi-Tenant SaaS', 'React / Next.js', 'Node.js', 'Client Web Platforms'],
     storeLinks: [
       { label: 'WSK Commerce', url: 'https://wskcommerce.com', platform: 'web' },
       { label: 'SKademy ERP', url: 'https://skademy.wskcommerce.com', platform: 'web' },
       { label: 'ToolPact (Free Tools)', url: 'https://tools.wskcommerce.com/', platform: 'web' },
+      { label: 'Anjum Art Press', url: 'https://anjumpress.com/', platform: 'web' },
     ],
     description:
-      'Multi-tenant retail POS & e-commerce SaaS (WSK Commerce), 4-portal school ERP (SKademy), and ToolPact — a 100% free client-side web tools hub for everyday users.',
+      'Multi-tenant retail POS & e-commerce SaaS (WSK Commerce), 4-portal school ERP (SKademy), ToolPact free on-device utility hub (web & mobile), and the digital platform for Anjum Art Press (Pvt.) Ltd.',
     highlights: [
       'WSK Commerce (wskcommerce.com): Multi-tenant retail POS & e-commerce ERP syncing online stores and physical shops.',
       'SKademy (skademy.wskcommerce.com): Unified 4-portal school management platform (Admin, Teacher, Student, Parent).',
       'ToolPact (tools.wskcommerce.com): Free client-side privacy tools for users — AI background removal, media compression, and local PDF encryption.',
+      'Anjum Art Press (anjumpress.com): Web platform for ISO 9001 certified offset printing & packaging enterprise (est. 1964, Hyderabad).',
     ],
   },
   {
     id: 'github-labs',
-    title: 'GitHub Engineering Labs',
-    subtitle: 'Personal mobile & web apps — Whisper, PakBazaar, MovieMate & Karza Manager',
-    badge: '4 Open-Source Apps',
+    title: 'GitHub Engineering & AI Labs',
+    subtitle: 'StoreVision AI, HisabPro Ledger, SpendWise AI, AI Smarts, Karza Manager, Whisper, PakBazaar & MovieMate',
+    badge: '8 Open-Source Labs',
     badgeTone: 'sky',
-    metrics: ['Socket.IO', 'Redux Toolkit', 'TMDB Offline', 'Firebase'],
-    tags: ['Whisper', 'PakBazaar', 'MovieMate', 'Karza Manager'],
+    metrics: ['StoreVision AI', 'HisabPro Ledger', 'SpendWise AI', 'AI Smarts'],
+    tags: ['OpenCV + AWS', 'Next.js 16 + Prisma', 'Claude Vision', 'Three.js WebGL'],
     description:
-      'Hands-on engineering lab projects exploring real-time WebSockets, mobile e-commerce architecture, offline media caching, and Firebase real-time finance syncing.',
+      'Selected open-source AI, FinTech, Computer Vision, and React Native engineering labs published on github.com/SamadK01 — including live Vercel deployments.',
     highlights: [
-      'Whisper: Real-time chat application powered by Socket.IO event streams.',
-      'PakBazaar: Full-featured React Native + TypeScript + Redux Toolkit e-commerce app.',
-      'MovieMate: TMDB discovery app with smooth animations, skeleton loaders, and offline caching.',
-      'Karza Manager: Firebase-backed finance & committee (VC) tracker with real-time sync.',
+      'StoreVision AI (OpenCV Competition 2026): React Native + FastAPI + OpenCV + AWS S3/SNS agentic retail shelf audit.',
+      'HisabPro Ledger: Next.js 16 + Prisma ORM multi-party inventory & financial ERP with Strict Partner Isolation (live on Vercel).',
+      'SpendWise AI & Karza Manager: Claude Vision receipt tracker (RN + SQLite) and Firebase finance/committee tracker.',
+      'AI Smarts, Whisper, PakBazaar & MovieMate: Three.js/Minimax experiments, Socket.IO chat, RN e-commerce & TMDB cache.',
     ],
   },
 ];
@@ -606,16 +626,16 @@ export const SAAS_SUITE: SaasProduct[] = [
     liveUrl: 'https://wskcommerce.com',
     urlLabel: 'wskcommerce.com',
     summary:
-      'Production-grade multi-tenant retail POS and e-commerce ERP unifying physical point-of-sale counters and online storefronts with real-time inventory and order synchronization.',
+      'Production-grade multi-tenant retail POS and e-commerce ERP helping sellers scale into multi-branch retail operations — unifying physical store counters, online storefronts, and integrated Udhar (credit registry) debt tracking.',
     stack: ['Next.js', 'React.js', 'TypeScript', 'Node.js', 'Express', 'Multi-Tenant DB'],
     highlights: [
-      'Isolated multi-tenant merchant workspaces with custom storefronts and role-based permissions',
-      'Real-time POS checkout synced with online stock, SKU catalogs, and order lifecycle pipelines',
-      'Built, deployed, and maintained end-to-end alongside full-time engineering leadership',
+      'Multi-branch retail scaling with isolated merchant workspaces, custom storefronts, and RBAC permissions',
+      'Integrated Udhar / credit registry pipelines for customer running balances, purchase history, and debt tracking',
+      'Real-time POS checkout synced with online stock, SKU catalogs, wholesale pricing, and order pipelines',
     ],
     architecture: [
-      { label: 'Tenancy', value: 'Multi-Tenant SaaS Isolation' },
-      { label: 'Core Modules', value: 'Retail POS + E-Commerce ERP' },
+      { label: 'Tenancy', value: 'Multi-Tenant & Multi-Branch' },
+      { label: 'Core Modules', value: 'Retail POS · E-Commerce · Udhar' },
       { label: 'Stack', value: 'React / Next.js + Node.js' },
       { label: 'Deployment', value: 'wskcommerce.com' },
     ],
@@ -623,17 +643,17 @@ export const SAAS_SUITE: SaasProduct[] = [
   {
     id: 'skademy',
     name: 'SKademy',
-    tagline: 'Unified 4-portal school management platform',
+    tagline: 'Multi-tenant & multi-branch school management ERP (4 portals)',
     badge: 'Live Demo',
     liveUrl: 'https://skademy.wskcommerce.com',
     urlLabel: 'skademy.wskcommerce.com',
     summary:
-      'Comprehensive multi-tenant school management ERP engineered around four dedicated portals for Administrators, Teachers, Students, and Parents.',
+      'High-scale multi-tenant school management ERP supporting branch management, automated invoicing, and student tracking across four dedicated portals for Administrators, Teachers, Students, and Parents.',
     stack: ['Next.js', 'React.js', 'Node.js', 'Express', 'RBAC', 'Multi-Tenant'],
     highlights: [
       '4 Dedicated Portals: Admin operations, Teacher attendance & grading, Student coursework, and Parent fee/progress tracking',
-      'Strict tenant isolation and role-based access control across institutions',
-      'Streamlined academic scheduling, fee ledgers, and reporting dashboards',
+      'Multi-branch school onboarding, automated invoicing, fee ledgers, and strict tenant isolation',
+      'Real-time academic scheduling, examination workflows, and institution reporting dashboards',
     ],
     architecture: [
       { label: 'Portals', value: 'Admin · Teacher · Student · Parent' },
@@ -645,23 +665,45 @@ export const SAAS_SUITE: SaasProduct[] = [
   {
     id: 'toolpact',
     name: 'ToolPact',
-    tagline: 'Free 100% client-side AI, media & PDF tools for users',
+    tagline: 'Free 100% client-side AI, media & PDF tools (Web + Mobile App)',
     badge: 'Free Tools · Zero Upload',
     liveUrl: 'https://tools.wskcommerce.com/',
     urlLabel: 'tools.wskcommerce.com',
     summary:
-      'Free browser-native utilities hub built for everyday users — executing AI background removal, media compression, and PDF encryption 100% locally on-device with zero server uploads.',
-    stack: ['TypeScript', 'React', 'WebAssembly / Canvas', 'Client-Side AI', 'PDF Crypto'],
+      'Free cross-platform utilities hub across Web (tools.wskcommerce.com) and ToolsPact Mobile App — executing 24 tools including AI background removal, media compression, Doc Scanner, and PDF encryption with 100% local privacy.',
+    stack: ['React Native', 'TypeScript', 'React', 'WebAssembly / Canvas', 'Offline-First', 'PDF Crypto'],
     highlights: [
-      '100% free browser tools with zero sign-up and zero server file uploads',
-      'AI background removal, local media compression, and format conversion running directly in the browser',
+      '100% free browser & mobile utility suite with zero sign-up and privacy-first on-device execution',
+      '24 tools spanning Images, PDFs, Docs, Dev & Excel — including Image Compressor, PDF Hub, Doc Scanner, Video Compression & AI BG Removal',
       'Client-side PDF encryption ensuring sensitive documents never leave the user device',
     ],
     architecture: [
-      { label: 'Access Model', value: '100% Free Client-Side Tools' },
-      { label: 'Capabilities', value: 'AI BG Removal · Compression · PDF Crypto' },
-      { label: 'Runtime', value: 'Browser Web APIs & Local Compute' },
+      { label: 'Platforms', value: 'Web Hub + Android Mobile App' },
+      { label: 'Capabilities', value: '24 Tools · 17 Offline · 7 AI & Web' },
+      { label: 'Runtime', value: 'On-Device + Browser Web APIs' },
       { label: 'Live URL', value: 'tools.wskcommerce.com' },
+    ],
+  },
+  {
+    id: 'anjum-press',
+    name: 'Anjum Art Press',
+    tagline: 'ISO 9001 Offset Printing & Commercial Packaging Web Platform',
+    badge: 'Live Production',
+    liveUrl: 'https://anjumpress.com/',
+    urlLabel: 'anjumpress.com',
+    summary:
+      'Official corporate web platform engineered for Anjum Art Press (Pvt.) Ltd. — an ISO 9001 certified offset printing and customized packaging enterprise established in 1964 in Hyderabad, Pakistan.',
+    stack: ['Web Platform', 'Responsive UI', 'Product Showcase', 'SEO Architecture'],
+    highlights: [
+      'Showcases commercial offset printing and specialized packaging lines across Pharmaceuticals, Food & Takeaway, Sweets & Bakery, and Retail Cartons',
+      'Presents ISO 9001 Quality Management credentials, manufacturing capabilities, and company heritage since 1964',
+      'Streamlined inquiry and contact workflows for enterprise packaging clients across Sindh and Pakistan',
+    ],
+    architecture: [
+      { label: 'Industry', value: 'ISO 9001 Printing & Packaging' },
+      { label: 'Established', value: '1964 · Hyderabad, Pakistan' },
+      { label: 'Verticals', value: 'Pharma · Bakery · Retail Cartons' },
+      { label: 'Live URL', value: 'anjumpress.com' },
     ],
   },
 ];
@@ -674,6 +716,8 @@ export const HIRESIDE_APPS: HiresideAppTab[] = [
     badge: 'iOS & Android Live',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.vergesystems.hireside',
     appStoreUrl: 'https://apps.apple.com/search?term=HireSide%20Job%20Search',
+    webUrl: 'https://dev.hireside.com/',
+    webLabel: 'dev.hireside.com',
     summary:
       'Production React Native & TypeScript mobile app enabling candidates to discover real-time job listings, filter opportunities, receive instant FCM alerts, and continue browsing offline.',
     stack: ['React Native', 'TypeScript', 'Offline-First SQLite', 'Hermes', 'JWT Auth', 'Firebase FCM'],
@@ -697,6 +741,8 @@ export const HIRESIDE_APPS: HiresideAppTab[] = [
     badge: 'iOS & Android Live',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.vergesystems.hiresiderecruiter',
     appStoreUrl: 'https://apps.apple.com/search?term=HireSide%20Recruiter',
+    webUrl: 'https://dev.hireside.com/',
+    webLabel: 'dev.hireside.com',
     summary:
       'B2B recruiter companion app built in React Native & TypeScript for managing candidate shortlists, scheduling interviews, syncing calendars, and reviewing documents securely on mobile.',
     stack: ['React Native', 'TypeScript', 'Deep Linking', 'Request Batching', 'JWT Auth', 'Crashlytics'],
@@ -713,9 +759,154 @@ export const HIRESIDE_APPS: HiresideAppTab[] = [
       { label: 'Team Delivery', value: 'Led 3 RN Engineers' },
     ],
   },
+  {
+    id: 'safco-ecredit',
+    name: 'Safco eCredit',
+    tagline: 'Microfinance & e-banking mobile app for SAFCO Support Foundation',
+    badge: 'Google Play Live',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.verge.safco_ecredit',
+    summary:
+      'High-security microfinance and e-banking client application engineered for SAFCO Microfinance Company / SAFCO Support Foundation, featuring encrypted offline SQLite storage, biometric authentication, and automated micro-loan pipelines.',
+    stack: ['React Native / Flutter', 'Encrypted SQLite', 'Biometric Auth', 'Offline Sync', 'REST APIs'],
+    highlights: [
+      'Real-time loan disbursement tracking, approved amount lookups, and repayment schedule management',
+      'High-security offline-first sync backed by local SQLite encryption and biometric login verification',
+      'Automated micro-loan processing pipelines and client profile management built for low-connectivity regions',
+    ],
+    metrics: [
+      { label: 'Security', value: 'Biometric + Encrypted SQLite' },
+      { label: 'Domain', value: 'Microfinance & E-Banking' },
+      { label: 'Offline Mode', value: 'Low-Connectivity Sync' },
+      { label: 'Store Status', value: 'Live on Google Play' },
+    ],
+  },
+  {
+    id: 'toolspact-mobile',
+    name: 'ToolsPact Mobile',
+    tagline: 'Private Pocket Utility Suite — 24 Tools (17 Offline · 7 AI & Web)',
+    badge: 'React Native · Android & iOS',
+    webUrl: 'https://tools.wskcommerce.com/',
+    webLabel: 'tools.wskcommerce.com',
+    githubUrl: 'https://github.com/SamadK01/toolspact-mobile-app',
+    summary:
+      'Privacy-focused React Native utility app for Android and iOS providing 24 tools across Developer, PDF, Document, CSV/XLSX, Image, Video, and SVG workflows — saving exports directly via Android MediaStore.',
+    stack: ['React Native', 'TypeScript', 'Android MediaStore', 'WebView AI Cache', 'Offline-First'],
+    highlights: [
+      'Quick Actions dashboard featuring 100% Offline Compress Image, PDF Hub, Doc Scanner, and on-device WebView AI Remove BG',
+      'Full 24-tool catalog organized into Images, PDFs, Docs, Dev & Excel categories (17 offline · 7 AI & Web)',
+      'Native Android 10+ MediaStore export routing to Downloads/ToolsPact, Pictures/ToolsPact & Movies/ToolsPact',
+      'Companion to the free ToolPact web hub (tools.wskcommerce.com) with Recently Used & Saved favorites',
+    ],
+    metrics: [
+      { label: 'Total Tools', value: '24 Built-in Utilities' },
+      { label: 'Offline Ready', value: '17 Tools (100% Offline)' },
+      { label: 'Native Exports', value: 'Android MediaStore Sync' },
+      { label: 'Categories', value: 'Images · PDFs · Docs · Dev · Excel' },
+    ],
+  },
+];
+
+export const SERVICES = [
+  {
+    title: 'Cross-Platform Mobile App Development',
+    detail: 'Production iOS & Android apps in React Native, TypeScript & Flutter from architecture to store release.',
+  },
+  {
+    title: 'Mobile Architecture & Performance Profiling',
+    detail: 'Hermes engine optimization, bundle reduction, 60fps UI animations, and Flipper/native profiling.',
+  },
+  {
+    title: 'Offline-First & Encrypted Storage Systems',
+    detail: 'Resilient SQLite sync queues, MMKV AES-256 encryption, and biometric authentication flows.',
+  },
+  {
+    title: 'Custom SDKs, Native Bridges & Multi-Tenant SaaS',
+    detail: 'Kotlin/Swift native modules, npm SDKs, and multi-tenant React / Next.js / Node.js platforms.',
+  },
 ];
 
 export const GITHUB_LABS: LabProject[] = [
+  {
+    id: 'storevision-ai',
+    name: 'StoreVision AI',
+    category: 'OpenCV AI 2026 · AWS',
+    tagline: 'Agentic Retail Shelf-Audit Prototype (React Native · FastAPI · OpenCV · AWS)',
+    summary:
+      'Agentic retail shelf-audit system built for the OpenCV AI Competition 2026 powered by AWS. Store associates capture shelf photos from React Native; FastAPI + OpenCV detect product facings and stock-out gaps, score shelf health, and emit S3 audits + SNS restock alerts.',
+    stack: ['React Native', 'Python / FastAPI', 'OpenCV', 'AWS S3 & SNS', 'Computer Vision'],
+    highlights: [
+      'Perception pipeline using grayscale, bilateral filtering, Canny edges, and contour hierarchy for shelf facings',
+      'Automated stock-out gap scoring with annotated visual output and human-in-the-loop restock thresholds',
+      'Emits structured AWS S3 audit JSON logs and AWS SNS restock alert events',
+    ],
+    repoUrl: 'https://github.com/SamadK01/StoreVision-AI',
+  },
+  {
+    id: 'hisab-ledger',
+    name: 'HisabPro Ledger',
+    category: 'Next.js 16 · Prisma · Live',
+    tagline: 'Multi-party inventory & financial ledger with Strict Partner Data Isolation',
+    summary:
+      'Mobile-first multi-party inventory and financial ledger built with Next.js 16 (App Router), TypeScript, Tailwind CSS, and Prisma ORM for wholesale/retail traders managing suppliers and stock valuations.',
+    stack: ['Next.js 16', 'TypeScript', 'Prisma ORM', 'Tailwind CSS', 'Vercel'],
+    highlights: [
+      'Strict Partner Data Isolation separating Master Admin analytics from Supplier/Customer portals',
+      'Live running balances, company-wide stock valuation, deal ledgers, and passbook timelines',
+      'Zero-config production deployment live on Vercel with instant demo portals',
+    ],
+    repoUrl: 'https://github.com/SamadK01/hisab-ledger',
+    liveUrl: 'https://hisab-ledger-virid.vercel.app',
+    liveLabel: 'hisab-ledger-virid.vercel.app',
+  },
+  {
+    id: 'spendwise-ai',
+    name: 'SpendWise AI',
+    category: 'Claude Vision · RN CLI',
+    tagline: 'Offline-first receipt scanner & natural-language spending Q&A',
+    summary:
+      'AI-powered personal finance tracker pairing a React Native CLI + TypeScript + SQLite offline-first client with a Node.js/Express backend proxying the Anthropic Claude API so API keys stay off-device.',
+    stack: ['React Native CLI', 'TypeScript', 'SQLite', 'Node.js / Express', 'Claude Vision API'],
+    highlights: [
+      'Camera receipt capture routed through backend /api/receipts/analyze vision extraction into inline-editable rows',
+      'Local SQLite schema + repository CRUD layer powering weekly summaries and spending-by-category dashboards',
+      'Dedicated Node.js/Express proxy for secure Claude API key isolation and natural-language spending Q&A',
+    ],
+    repoUrl: 'https://github.com/SamadK01/spendwise-ai',
+  },
+  {
+    id: 'ai-smarts',
+    name: 'AI Smarts (21 Labs)',
+    category: 'Three.js · Minimax · Live',
+    tagline: '21 physics-driven & neural WebGL / Canvas experiments (100% client-side)',
+    summary:
+      'Curated suite of 21 interactive browser games and physics/AI experiments crafted with pure WebGL, Three.js, Canvas 2D, Minimax Alpha-Beta search, and synthesized Web Audio — zero build tools required.',
+    stack: ['Three.js WebGL', 'Canvas 2D', 'Minimax AI', 'Verlet Physics', 'Web Audio API'],
+    highlights: [
+      'Quantum & Ultimate 9×9 Tic Tac Toe powered by Minimax + Alpha-Beta pruning and a live advantage eval bar',
+      'Royal Carrom Club 3D built with Three.js WebGL, 2D disk collision physics, and acoustic clacks',
+      'Includes Slingshot Lamp Verlet physics and 18+ additional zero-server offline-ready experiments',
+    ],
+    repoUrl: 'https://github.com/SamadK01/ai-smarts',
+    liveUrl: 'https://ai-smarts-opal.vercel.app',
+    liveLabel: 'ai-smarts-opal.vercel.app',
+  },
+  {
+    id: 'karza',
+    name: 'Karza Manager',
+    category: 'FinTech & Committees · Live',
+    tagline: 'Firebase finance & committee (VC) tracker with real-time database',
+    summary:
+      'Personal finance and rotating savings/committee (VC) manager built with JavaScript and Firebase Auth + Realtime Database to track payables, receivables, and member payout cycles.',
+    stack: ['JavaScript', 'Firebase Auth', 'Realtime Database', 'Vercel'],
+    highlights: [
+      'Tracks payables, receivables, and running balances across contacts',
+      'Manages rotating committee (VC) cycles, installments, and member payout statuses',
+      'Real-time Firebase authentication and live synchronization deployed on Vercel',
+    ],
+    repoUrl: 'https://github.com/SamadK01/karza-manager',
+    liveUrl: 'https://karza-manager.vercel.app',
+    liveLabel: 'karza-manager.vercel.app',
+  },
   {
     id: 'whisper',
     name: 'Whisper',
@@ -723,13 +914,13 @@ export const GITHUB_LABS: LabProject[] = [
     tagline: 'Real-time Socket.IO & Firebase Chat',
     summary:
       'Low-latency real-time messaging app built on bidirectional WebSocket channels with Socket.IO and Firebase, supporting live typing/presence states and instant message delivery.',
-    stack: ['Socket.IO', 'Firebase', 'Node.js', 'Express', 'React / TypeScript'],
+    stack: ['Socket.IO', 'Firebase', 'Node.js', 'Express', 'JavaScript'],
     highlights: [
       'Instant bidirectional messaging rooms over persistent Socket.IO connections',
       'Firebase auth/sync paired with real-time online presence indicators',
       'Clean modular event protocol separating transport from UI state',
     ],
-    repoUrl: 'https://github.com/SamadK01',
+    repoUrl: 'https://github.com/SamadK01/Whisper',
   },
   {
     id: 'pakbazaar',
@@ -744,7 +935,7 @@ export const GITHUB_LABS: LabProject[] = [
       'Predictable cart & order state orchestrated with Redux Toolkit slices',
       'Smooth mobile navigation and responsive product card layouts',
     ],
-    repoUrl: 'https://github.com/SamadK01',
+    repoUrl: 'https://github.com/SamadK01/PakBazaar',
   },
   {
     id: 'moviemate',
@@ -753,64 +944,49 @@ export const GITHUB_LABS: LabProject[] = [
     tagline: 'TMDB discovery app with offline caching',
     summary:
       'Mobile film discovery experience consuming the TMDB API with skeleton loading states, fluid transitions, watchlist persistence, and offline-cached metadata.',
-    stack: ['React Native', 'TMDB API', 'Offline Caching', 'Animations'],
+    stack: ['React Native', 'TypeScript', 'TMDB API', 'Offline Caching'],
     highlights: [
       'Trending, search, and detail views backed by TMDB REST endpoints',
       'Local offline caching keeping saved films and browse history accessible offline',
       'Polished skeleton loaders and smooth mobile transitions',
     ],
-    repoUrl: 'https://github.com/SamadK01',
-  },
-  {
-    id: 'karza',
-    name: 'Karza Manager',
-    category: 'FinTech & Committees',
-    tagline: 'Firebase finance & committee tracker',
-    summary:
-      'Personal finance and rotating savings/committee (VC) manager built with JavaScript and Firebase to track payables, receivables, and member payout cycles in real time.',
-    stack: ['JavaScript', 'Firebase', 'Realtime Sync', 'React Native / Web'],
-    highlights: [
-      'Tracks payables, receivables, and running balances across contacts',
-      'Manages rotating committee (VC) cycles, installments, and member statuses',
-      'Real-time Firebase synchronization across sessions',
-    ],
-    repoUrl: 'https://github.com/SamadK01',
+    repoUrl: 'https://github.com/SamadK01/MovieMate',
   },
 ];
 
 export const NPM_PACKAGES: NpmPackageItem[] = [
   {
     name: 'react-native-ultrastore',
-    stars: '8★',
-    tagline: 'MMKV Storage & State (10–30x faster than AsyncStorage)',
+    stars: '11★',
+    tagline: 'MMKV v4 Storage, State & On-Device AI Vector/Stream Cache',
     description:
-      'MMKV-based storage and state library — 10–30x faster than AsyncStorage — featuring AES-256 encryption, namespacing, hooks persistence, and Redux/Zustand adapters.',
+      'Zero-latency synchronous MMKV v4 storage, state manager & on-device AI vector/stream cache for React Native New Architecture — 10–30x faster than AsyncStorage with AES-256 encryption and Redux/Zustand adapters.',
     url: 'https://www.npmjs.com/package/react-native-ultrastore',
     githubUrl: 'https://github.com/SamadK01/react-native-ultrastore',
     installCmd: 'npm i react-native-ultrastore',
-    highlights: ['10–30x faster than AsyncStorage', 'AES-256 encryption', 'Redux & Zustand adapters'],
+    highlights: ['MMKV v4 + New Arch', 'On-device AI vector cache', 'AES-256 & Redux/Zustand'],
   },
   {
     name: 'react-native-unilist',
     stars: '2★',
-    tagline: 'Universal Paginated List (FlatList / SectionList / infinite scroll)',
+    tagline: '33kB Zero-Dep Universal List (AI Chat Streaming · Masonry · Carousel)',
     description:
-      'Universal paginated list component unifying FlatList, SectionList, infinite scroll pagination, pull-to-refresh, and loading/empty states.',
+      'Ultra-light (33kB), zero-dependency universal list engine for React Native & Expo with built-in AI Chat streaming mode, Masonry, Grid, Carousel, Skeleton shimmers, Sticky sections & llms.txt.',
     url: 'https://www.npmjs.com/package/react-native-unilist',
     githubUrl: 'https://github.com/SamadK01/react-native-unilist',
     installCmd: 'npm i react-native-unilist',
-    highlights: ['FlatList & SectionList', 'Infinite scroll', 'TypeScript ready'],
+    highlights: ['33kB zero-dependency', 'AI Chat streaming & Masonry', 'Skeleton & llms.txt'],
   },
   {
     name: 'react-native-apikit',
-    stars: '1★',
-    tagline: 'Lightweight TypeScript API Client with auth interceptors',
+    stars: '2★',
+    tagline: '13.8KB AI-Native Networking Toolkit (LLM Tool-Calling · SSE · Offline Sync)',
     description:
-      'Lightweight, TypeScript-first HTTP/API client for React Native CLI projects featuring clean auth interceptors, typed responses, and minimal overhead.',
+      '13.8KB zero-dependency AI-native networking toolkit for React Native & Expo — featuring LLM Agent tool-calling (useAgentTool), SSE streaming, idempotent offline sync, and isolated 401 token refresh.',
     url: 'https://www.npmjs.com/package/react-native-apikit',
-    githubUrl: 'https://github.com/SamadK01/react-native-apikit',
+    githubUrl: 'https://github.com/SamadK01/apikit',
     installCmd: 'npm i react-native-apikit',
-    highlights: ['Auth interceptors', 'TypeScript-first', 'RN CLI optimized'],
+    highlights: ['useAgentTool & SSE stream', 'Idempotent offline sync', 'Isolated 401 refresh'],
   },
 ];
 
@@ -821,7 +997,7 @@ export const EXPERIENCE = [
     period: 'Jan 2022 – Present',
     location: 'Pakistan · Full-time',
     bullets: [
-      'Architected and shipped Hireside Job Seeker & Hireside Recruiter iOS and Android apps end-to-end to App Store and Google Play.',
+      'Architected and shipped Hireside Job Seeker, Hireside Recruiter, and Safco eCredit mobile apps end-to-end to App Store and Google Play.',
       'Optimized mobile runtime performance with Hermes engine, tree-shaking, modular code splitting, and lazy loading.',
       'Engineered offline-first data synchronization with SQLite, JWT auth, FCM push notifications, deep linking, and request batching.',
       'Built automated CI/CD pipelines with GitHub Actions and Fastlane for iOS & Android builds, code signing, and store releases.',

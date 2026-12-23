@@ -164,38 +164,57 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
               <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={currentHireside.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/30 hover:text-white"
-                >
-                  <GooglePlaySvg className="h-3.5 w-3.5 text-emerald-300" />
-                  <span>Google Play</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                {currentHireside.playStoreUrl && (
+                  <a
+                    href={currentHireside.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/30 hover:text-white"
+                  >
+                    <GooglePlaySvg className="h-3.5 w-3.5 text-emerald-300" />
+                    <span>Google Play</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
 
-                <a
-                  href={currentHireside.appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 hover:text-white"
-                >
-                  <AppleStoreSvg className="h-3.5 w-3.5 text-white" />
-                  <span>App Store</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                {currentHireside.appStoreUrl && (
+                  <a
+                    href={currentHireside.appStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 hover:text-white"
+                  >
+                    <AppleStoreSvg className="h-3.5 w-3.5 text-white" />
+                    <span>App Store</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
 
-                <a
-                  href="https://dev.hireside.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 font-mono text-xs font-semibold text-slate-200 transition hover:border-emerald-400/40 hover:text-white"
-                >
-                  <Globe className="h-3.5 w-3.5 text-cyan-300" />
-                  <span>dev.hireside.com</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                {currentHireside.webUrl && (
+                  <a
+                    href={currentHireside.webUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 font-mono text-xs font-semibold text-slate-200 transition hover:border-emerald-400/40 hover:text-white"
+                  >
+                    <Globe className="h-3.5 w-3.5 text-cyan-300" />
+                    <span>{currentHireside.webLabel ?? 'Live Web'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
+                {currentHireside.githubUrl && (
+                  <a
+                    href={currentHireside.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 hover:text-white"
+                  >
+                    <Code2 className="h-3.5 w-3.5 text-cyan-300" />
+                    <span>GitHub Repo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
 
               <button
@@ -372,16 +391,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-4">
-              <a
-                href={currentLab.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/20 px-4 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 hover:text-white"
-              >
-                <span>View on GitHub (@SamadK01)</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {currentLab.liveUrl && (
+                  <a
+                    href={currentLab.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/30 hover:text-white"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                    <span>Live ({currentLab.liveLabel ?? 'Demo'})</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <a
+                  href={currentLab.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/20 px-4 py-2 font-mono text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/30 hover:text-white"
+                >
+                  <span>View Repo on GitHub</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
               <button
                 type="button"
                 onClick={onClose}

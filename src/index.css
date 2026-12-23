@@ -76,11 +76,12 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(52, 211, 153, 0.32),
-    rgba(34, 211, 238, 0.32),
+    rgba(52, 211, 153, 0.36),
+    rgba(34, 211, 238, 0.36),
     transparent
   );
-  opacity: 0.45;
+  opacity: 0.5;
+  animation: aurora-hue-drift 18s ease-in-out infinite;
   transition: opacity 0.28s ease;
 }
 
@@ -135,11 +136,39 @@
 }
 
 /* Optional live site theme overrides triggered via terminal `theme [name]` */
+[data-theme='cyan'] .glass-card::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, -20%),
+    rgba(34, 211, 238, 0.14),
+    rgba(56, 189, 248, 0.05) 40%,
+    transparent 70%
+  );
+}
+[data-theme='cyan'] .glass-card::after {
+  animation: none;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), rgba(56, 189, 248, 0.45), transparent);
+}
 [data-theme='cyan'] .glass-card-interactive:hover {
   border-color: rgba(34, 211, 238, 0.45);
   box-shadow:
     0 20px 44px -12px rgba(0, 0, 0, 0.78),
     0 0 30px -6px rgba(6, 182, 212, 0.25);
+}
+[data-theme='cyan'] .avatar-gradient-ring {
+  filter: hue-rotate(24deg);
+}
+
+[data-theme='violet'] .glass-card::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, -20%),
+    rgba(167, 139, 250, 0.14),
+    rgba(56, 189, 248, 0.05) 40%,
+    transparent 70%
+  );
+}
+[data-theme='violet'] .glass-card::after {
+  animation: none;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.5), rgba(96, 165, 250, 0.45), transparent);
 }
 [data-theme='violet'] .glass-card-interactive:hover {
   border-color: rgba(167, 139, 250, 0.45);
@@ -147,11 +176,40 @@
     0 20px 44px -12px rgba(0, 0, 0, 0.78),
     0 0 30px -6px rgba(139, 92, 246, 0.25);
 }
+[data-theme='violet'] .avatar-gradient-ring {
+  filter: hue-rotate(95deg);
+}
+
+[data-theme='amber'] .glass-card::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, -20%),
+    rgba(251, 191, 36, 0.14),
+    rgba(245, 158, 11, 0.05) 40%,
+    transparent 70%
+  );
+}
+[data-theme='amber'] .glass-card::after {
+  animation: none;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.5), rgba(249, 115, 22, 0.45), transparent);
+}
 [data-theme='amber'] .glass-card-interactive:hover {
   border-color: rgba(251, 191, 36, 0.45);
   box-shadow:
     0 20px 44px -12px rgba(0, 0, 0, 0.78),
     0 0 30px -6px rgba(245, 158, 11, 0.25);
+}
+[data-theme='amber'] .avatar-gradient-ring {
+  filter: hue-rotate(-115deg);
+}
+
+@keyframes aurora-hue-drift {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(28deg);
+  }
 }
 
 @keyframes ring-spin {
